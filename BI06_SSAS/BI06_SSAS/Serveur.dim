@@ -1,0 +1,459 @@
+﻿<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="87dc8c22-3691-4816-8310-dd802fb45c9c" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Serveur</ID>
+  <Name>Serveur</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="2" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-1427" scrolltop="-4270" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="100" x="6950" y="12665" backcolor="16119285" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="0" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="01000000900180380100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Serveur" left="-827" top="-1640" logicalid="1" controlid="1" masterid="0" hint1="0" hint2="0" width="4057" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000d90f000088130000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_DIM_SERVEUR" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-1427</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-4270</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>-827</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>-1640</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>100</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ARDiagramLayout</Name>
+      <Value>
+        <DiagramLayout ZoomPercent="100" ViewPortX="0" ViewPortY="0" xmlns="">
+          <Shapes NodeWidth="216">
+            <Shape Id="Serveur Sk" Expanded="true">
+              <Attributes>
+                <Attribute Id="Serveur Sk" />
+                <Attribute Id="Date Hors Service" />
+                <Attribute Id="Date Installation" />
+                <Attribute Id="Hostname" />
+                <Attribute Id="Id Serveur" />
+                <Attribute Id="Modele" />
+                <Attribute Id="Nb Coeurs" />
+                <Attribute Id="Puissance Nominale W" />
+                <Attribute Id="Role Serveur" />
+                <Attribute Id="Statut" />
+              </Attributes>
+              <Position x="20" y="20" />
+            </Shape>
+            <Shape Id="Id Baie" Expanded="true">
+              <Attributes>
+                <Attribute Id="Id Baie" />
+                <Attribute Id="Capacite U" />
+                <Attribute Id="Numero Baie" />
+                <Attribute Id="Puissance Max Kw" />
+              </Attributes>
+              <Position x="295" y="20" />
+            </Shape>
+            <Shape Id="Code Salle" Expanded="false">
+              <Attributes>
+                <Attribute Id="Code Salle" />
+              </Attributes>
+              <Position x="570" y="20" />
+            </Shape>
+          </Shapes>
+        </DiagramLayout>
+      </Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Source xsi:type="DataSourceViewBinding" dwd:design-time-name="6d5eb4fe-46aa-49c8-b985-de3369315d3d">
+    <DataSourceViewID>DSV_BI06_DW</DataSourceViewID>
+  </Source>
+  <ErrorConfiguration dwd:design-time-name="8afd557b-957a-453a-b864-ce85be7ff507">
+    <KeyNotFound>ReportAndStop</KeyNotFound>
+    <KeyDuplicate>ReportAndStop</KeyDuplicate>
+    <NullKeyNotAllowed>ReportAndStop</NullKeyNotAllowed>
+  </ErrorConfiguration>
+  <CurrentStorageMode>Molap</CurrentStorageMode>
+  <Attributes>
+    <Attribute dwd:design-time-name="f0dba565-34e8-494f-bf4c-47a0465a756d">
+      <ID>Serveur Sk</ID>
+      <Name>Serveur Sk</Name>
+      <Usage>Key</Usage>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="c7cb0e09-34c2-4490-992c-ec6114157829">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="58dcf8bc-37c7-40dc-9877-e2c239f43b6a">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>serveur_sk</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="0eb633cb-7465-483c-804b-74ac19521430">
+        <DataType>WChar</DataType>
+        <DataSize>30</DataSize>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="041128a9-0291-4caa-aaf5-9f02f879fe46">
+          <TableID>dbo_DIM_SERVEUR</TableID>
+          <ColumnID>hostname</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="afd7b244-902c-46e4-9ebd-86916e615403">
+          <AttributeID>Hostname</AttributeID>
+          <Name>Hostname</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="083c011a-c230-44b4-901f-c037c60dd331">
+          <AttributeID>Modele</AttributeID>
+          <Name>Modele</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="1f064ea9-88cc-4471-abcd-5f20776a024f">
+          <AttributeID>Role Serveur</AttributeID>
+          <Name>Role Serveur</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="18c0679e-4ca6-44b3-ba9b-58ade1a28e9b">
+          <AttributeID>Nb Coeurs</AttributeID>
+          <Name>Nb Coeurs</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="3259c497-5252-4623-837c-cdcfdd4faa60">
+          <AttributeID>Puissance Nominale W</AttributeID>
+          <Name>Puissance Nominale W</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="0803ce38-e876-47a1-8366-f07374de23e1">
+          <AttributeID>Date Installation</AttributeID>
+          <Name>Date Installation</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="4b007680-a87b-4c55-8e66-152108d120d0">
+          <AttributeID>Date Hors Service</AttributeID>
+          <Name>Date Hors Service</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="c75b9ff0-e079-4d92-a1f7-5955521042bb">
+          <AttributeID>Id Baie</AttributeID>
+          <Name>Id Baie</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="404cb584-b111-45e5-9d4c-937a39d8cd3e">
+          <AttributeID>Id Serveur</AttributeID>
+          <Name>Id Serveur</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="41e37666-dfe4-4e49-80a5-31c296866d88">
+          <AttributeID>Statut</AttributeID>
+          <Name>Statut</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="673e0c97-4a47-479f-a0ee-603f99a5f5e5">
+      <ID>Hostname</ID>
+      <Name>Hostname</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="9bec4497-29fc-4eec-91c7-9d356b516256">
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="6a7c66cd-e1f6-4622-8ff9-cdf982d43ccc">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>hostname</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="f172f325-ac89-4d40-8139-e88008736cf6">
+      <ID>Modele</ID>
+      <Name>Modele</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="61a33cfa-11ed-47ee-b79b-dad71a55e66b">
+          <DataType>WChar</DataType>
+          <DataSize>50</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="5bb09d8a-ae4b-4a0d-9330-1e5c81af2d52">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>modele</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="a7c9f90d-8f46-4db1-8170-88270f0151d7">
+      <ID>Role Serveur</ID>
+      <Name>Role Serveur</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="83d486d8-57e1-4ce7-88cf-294a8d8d5cf5">
+          <DataType>WChar</DataType>
+          <DataSize>30</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="6d6a82d2-155b-4169-b283-9007a03bd32a">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>role_serveur</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="a1598057-2928-4240-82a4-8dc9a43f88bb">
+      <ID>Nb Coeurs</ID>
+      <Name>Nb Coeurs</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="fe1d85db-5cc0-4d58-b018-6722399a6837">
+          <DataType>SmallInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="c0ec49bb-9a49-4e77-8993-3e555aae3f3d">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>nb_coeurs</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="8fb6f51a-799c-4b4e-b576-0ada7e320741">
+      <ID>Puissance Nominale W</ID>
+      <Name>Puissance Nominale W</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="e0304099-1e2c-4e38-9474-4ff7b7f6bab5">
+          <DataType>SmallInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="ecfc937f-a968-4010-8221-02aeeb704a8a">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>puissance_nominale_w</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="41b64dde-2a7d-4986-8f6f-868b2ac2911f">
+      <ID>Date Installation</ID>
+      <Name>Date Installation</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="0f1bb1c8-8754-4ddc-8a41-464754a92d56">
+          <DataType>Date</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="70033056-e4de-4cb1-af45-c6ee92c67797">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>date_installation</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="e4512709-efe2-4527-9d33-4143fd67af1c">
+      <ID>Date Hors Service</ID>
+      <Name>Date Hors Service</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="ff7bd805-dfc0-4b65-b202-ae889bf0a2d0">
+          <DataType>Date</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="e1e1a10b-f58a-4a55-8de1-fabe43ea5dfe">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>date_hors_service</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="7a3ca68e-7e92-433f-9d73-116960f3a318">
+      <ID>Statut</ID>
+      <Name>Statut</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="5c04a621-b23b-41f1-8f76-fcd59e226358">
+          <DataType>WChar</DataType>
+          <DataSize>20</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="5d29932f-42a9-4b0b-a6ad-a63ebcca45f0">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>statut</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="0e1a5d37-fe1b-4d58-ae51-4d77cc292a91">
+      <ID>Id Baie</ID>
+      <Name>Id Baie</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="a218b516-2e86-4d4e-82b6-ee7c21a0eeeb">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="afa064a8-806d-4460-abdc-fb12f3581554">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>id_baie</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="835c2426-382e-4d9f-80fc-4d5d2b71b9ce">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="5444a07b-bdfa-421f-b92c-9ca83a68d3ec">
+          <TableID>dbo_DIM_SERVEUR</TableID>
+          <ColumnID>id_baie</ColumnID>
+        </Source>
+      </NameColumn>
+      <AttributeRelationships>
+        <AttributeRelationship dwd:design-time-name="f4143625-b7bd-4d79-8c9f-0fb8118bf158">
+          <AttributeID>Code Salle</AttributeID>
+          <Name>Code Salle</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="3eafb26d-f387-4e62-9834-a221958e787a">
+          <AttributeID>Capacite U</AttributeID>
+          <Name>Capacite U</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="bb1a2dab-2367-4f65-b8d1-58837746d7e1">
+          <AttributeID>Puissance Max Kw</AttributeID>
+          <Name>Puissance Max Kw</Name>
+        </AttributeRelationship>
+        <AttributeRelationship dwd:design-time-name="284b8567-113f-4978-8d11-d24a938f4f6d">
+          <AttributeID>Numero Baie</AttributeID>
+          <Name>Numero Baie</Name>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="cda99f4a-825b-460b-9c3a-d7c1b848451f">
+      <ID>Numero Baie</ID>
+      <Name>Numero Baie</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="caf8b8df-d4ea-4fef-8f4e-664d4a8085e0">
+          <DataType>UnsignedTinyInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="5b09fb4e-b2de-4cef-a754-ce81e66a23fb">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>numero_baie</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn dwd:design-time-name="9ae3ad76-d0ea-434d-b929-0eb23fff5662">
+        <DataType>WChar</DataType>
+        <Source xsi:type="ColumnBinding" dwd:design-time-name="6f534063-115b-4efa-bac2-225b7f63e698">
+          <TableID>dbo_DIM_SERVEUR</TableID>
+          <ColumnID>numero_baie</ColumnID>
+        </Source>
+      </NameColumn>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="51fda528-6a87-4aee-8268-97d80bf37f4b">
+      <ID>Capacite U</ID>
+      <Name>Capacite U</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="6174f362-1e47-458e-bd28-4f00680d1f29">
+          <DataType>UnsignedTinyInt</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="f0e21add-b61f-4d50-b15a-318eacf9def2">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>capacite_u</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="c5df0301-29e5-4a81-9f1f-32d9045903e9">
+      <ID>Puissance Max Kw</ID>
+      <Name>Puissance Max Kw</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="e8a55d00-303e-4d46-b016-26cd7f12f2cb">
+          <DataType>Double</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="c5bad3b3-7a65-4203-9760-91f1fee1eab8">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>puissance_max_kw</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="d3d53eb5-8d15-4723-8b43-6e395b09da16">
+      <ID>Code Salle</ID>
+      <Name>Code Salle</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="ce2e9b23-4f73-4bf6-9f1f-e54114f24de4">
+          <DataType>WChar</DataType>
+          <DataSize>7</DataSize>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="4cb110a6-17f3-4a74-9e9b-cf6748bcd1ea">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>code_salle</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+    <Attribute dwd:design-time-name="b6c396df-49a5-4f89-8483-010870cb9495">
+      <ID>Id Serveur</ID>
+      <Name>Id Serveur</Name>
+      <KeyColumns>
+        <KeyColumn dwd:design-time-name="a16170dc-86b2-4081-ba86-192294da3f0c">
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding" dwd:design-time-name="15b4de55-75df-418d-a315-34279f53db38">
+            <TableID>dbo_DIM_SERVEUR</TableID>
+            <ColumnID>id_serveur</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <ddl200:ProcessingState>Unprocessed</ddl200:ProcessingState>
+      <ddl300:AttributeHierarchyProcessingState>Unprocessed</ddl300:AttributeHierarchyProcessingState>
+    </Attribute>
+  </Attributes>
+  <Hierarchies>
+    <Hierarchy dwd:design-time-name="ba8d9642-5356-4708-a04b-5e96be4fc9a8">
+      <ID>Hiérarchie</ID>
+      <Name>Localisation_Serveur</Name>
+      <Levels>
+        <Level dwd:design-time-name="0a43067f-a032-4459-94e6-5a3de22f3ca5">
+          <ID>Code Salle</ID>
+          <Name>Code Salle</Name>
+          <SourceAttributeID>Code Salle</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="f9917565-9a21-47d5-9793-4013bd36b5d7">
+          <ID>Id Baie</ID>
+          <Name>Id Baie</Name>
+          <SourceAttributeID>Id Baie</SourceAttributeID>
+        </Level>
+        <Level dwd:design-time-name="6e655bd5-613e-4f5f-b424-3b28696a6f8f">
+          <ID>Serveur Sk</ID>
+          <Name>Serveur Sk</Name>
+          <SourceAttributeID>Serveur Sk</SourceAttributeID>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+  <ddl300:ProcessingState>Unprocessed</ddl300:ProcessingState>
+</Dimension>

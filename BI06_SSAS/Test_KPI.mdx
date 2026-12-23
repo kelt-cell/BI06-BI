@@ -1,0 +1,19 @@
+SELECT
+  {
+    [Measures].[Nb Releves],
+    [Measures].[Nb Controles],
+    [Measures].[Charge Cpu Moy Pct],
+    [Measures].[Temperature Moy C],
+    [Measures].[Consommation Moy W],
+    [Measures].[Temperature Ambiante C],
+    [Measures].[Humidite Pct],
+    KPIValue("KPI_Charge_CPU"),
+    KPIStatus("KPI_Charge_CPU"),
+    KPIValue("KPI_Temperature_Serveur"),
+    KPIStatus("KPI_Temperature_Serveur"),
+    KPIValue("KPI_Consommation_IT"),
+    KPIStatus("KPI_Consommation_IT"),
+    KPIValue("KPI_Etat_Refroidissement"),
+    KPIStatus("KPI_Etat_Refroidissement")
+  } ON COLUMNS
+FROM [BI06_Cube];

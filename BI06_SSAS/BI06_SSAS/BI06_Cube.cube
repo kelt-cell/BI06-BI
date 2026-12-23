@@ -1,0 +1,864 @@
+﻿<Cube xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0" dwd:design-time-name="276d6176-b430-427d-9883-f337928bf1cc" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>BI06_Cube</ID>
+  <Name>BI06_Cube</Name>
+  <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+  <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+  <Annotations>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramLayout</Name>
+      <Value>
+        <dds xmlns="">
+          <diagram fontclsid="{0BE35203-8F91-11CE-9DE3-00AA004BB851}" mouseiconclsid="{0BE35204-8F91-11CE-9DE3-00AA004BB851}" defaultlayout="MSDDS.Rectilinear" defaultlineroute="MSDDS.Rectilinear" version="7" nextobject="26" scale="100" pagebreakanchorx="0" pagebreakanchory="0" pagebreaksizex="0" pagebreaksizey="0" scrollleft="-1100" scrolltop="-1239" gridx="150" gridy="150" marginx="5000" marginy="5000" zoom="75" x="15769" y="10866" backcolor="16119285" defaultpersistence="2" PrintPageNumbersMode="3" PrintMarginTop="0" PrintMarginBottom="635" PrintMarginLeft="0" PrintMarginRight="0" marqueeselectionmode="0" mousepointer="0" snaptogrid="0" autotypeannotation="1" showscrollbars="1" viewpagebreaks="0" donotforceconnectorsbehindshapes="1" backpictureclsid="{00000000-0000-0000-0000-000000000000}">
+            <font>
+              <ddsxmlobjectstreamwrapper binary="01000000900180380100065461686f6d61" />
+            </font>
+            <mouseicon>
+              <ddsxmlobjectstreamwrapper binary="6c74000000000000" />
+            </mouseicon>
+          </diagram>
+          <layoutmanager>
+            <ddsxmlobj />
+          </layoutmanager>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Technicien" left="13009" top="12891" logicalid="13" controlid="1" masterid="0" hint1="0" hint2="0" width="3281" height="1887" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000d10c00005f070000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_DIM_TECHNICIEN" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Salle" left="10601" top="760" logicalid="14" controlid="2" masterid="0" hint1="0" hint2="0" width="3757" height="4710" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000ad0e000066120000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_DIM_SALLE" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Date" left="6600" top="7286" logicalid="15" controlid="3" masterid="0" hint1="0" hint2="0" width="3000" height="4357" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000b80b000005110000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_DIM_DATE" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Controle_Froid" left="10860" top="7110" logicalid="16" controlid="4" masterid="0" hint1="0" hint2="0" width="4269" height="4710" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000ad10000066120000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_FAIT_CONTROLE_FROID" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Serveur" left="181" top="11103" logicalid="17" controlid="5" masterid="0" hint1="0" hint2="0" width="4057" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e0000d90f000088130000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_DIM_SERVEUR" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="DdsShapes.DdsObjectManagedBridge" tooltip="Releve_Jour" left="131" top="4864" logicalid="18" controlid="6" masterid="0" hint1="0" hint2="0" width="4180" height="5000" noresize="0" nomove="0" nodefaultattachpoints="0" autodrag="1" usedefaultiddshape="1" selectable="1" showselectionhandles="1" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobjectstreaminitwrapper binary="000e00005410000088130000" />
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dbo_FAIT_RELEVE_JOUR" vartype="8" />
+              </ddsxmlobj>
+            </layoutobject>
+            <shape groupshapeid="0" groupnode="0" />
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="12144" top="11520" logicalid="19" controlid="7" masterid="0" hint1="0" hint2="0" width="1805" height="1871" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FAIT_CF_TECH]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="1" destid="4" sourceattachpoint="0" destattachpoint="5" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="13549" y="12891" />
+              <point x="13549" y="12356" />
+              <point x="12444" y="12356" />
+              <point x="12444" y="11820" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="12080" top="4971" logicalid="20" controlid="8" masterid="0" hint1="0" hint2="0" width="799" height="2439" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FAIT_CF_SALLE]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="2" destid="4" sourceattachpoint="7" destattachpoint="4" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="12479" y="5470" />
+              <point x="12479" y="5910" />
+              <point x="12444" y="5910" />
+              <point x="12444" y="7110" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="4011" top="2166" logicalid="21" controlid="9" masterid="0" hint1="0" hint2="0" width="6890" height="4398" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FAIT_REL_SALLE]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="2" destid="6" sourceattachpoint="20" destattachpoint="19" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="10601" y="2565" />
+              <point x="8228" y="2565" />
+              <point x="8228" y="6264" />
+              <point x="4311" y="6264" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="9300" top="9065" logicalid="22" controlid="10" masterid="0" hint1="0" hint2="0" width="1860" height="799" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FAIT_CF_DATE]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="3" destid="4" sourceattachpoint="17" destattachpoint="22" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="9600" y="9464" />
+              <point x="10460" y="9464" />
+              <point x="10460" y="9465" />
+              <point x="10860" y="9465" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="4011" top="7614" logicalid="23" controlid="11" masterid="0" hint1="0" hint2="0" width="2889" height="2250" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FAIT_REL_DATE]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="3" destid="6" sourceattachpoint="16" destattachpoint="25" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="6600" y="9464" />
+              <point x="5400" y="9464" />
+              <point x="5400" y="7914" />
+              <point x="4311" y="7914" />
+            </connector>
+          </ddscontrol>
+          <ddscontrol controlprogid="MSDDS.Polyline.080.1" left="160" top="9564" logicalid="24" controlid="12" masterid="0" hint1="0" hint2="0" width="799" height="2039" noresize="0" nomove="0" nodefaultattachpoints="1" autodrag="0" usedefaultiddshape="0" selectable="1" showselectionhandles="0" allownudging="1" isannotation="0" dontautolayout="0" groupcollapsed="0" tabstop="1" visible="1" snaptogrid="0">
+            <control>
+              <ddsxmlobj>
+                <polyline endtypedst="6" endtypesrc="3" usercolor="1973790" linestyle="0" linerender="1" customendtypedstid="0" customendtypesrcid="0" adornsvisible="1" />
+              </ddsxmlobj>
+            </control>
+            <layoutobject>
+              <ddsxmlobj>
+                <property name="LogicalObject" value="dataSet.Relations[FK_FAIT_REL_SERVEUR]" vartype="8" />
+                <property name="Virtual" value="0" vartype="11" />
+                <property name="VisibleAP" value="0" vartype="3" />
+              </ddsxmlobj>
+            </layoutobject>
+            <connector lineroutestyle="MSDDS.Rectilinear" sourceid="5" destid="6" sourceattachpoint="0" destattachpoint="1" segmenteditmode="0" bendpointeditmode="0" bendpointvisibility="0" relatedid="0" virtual="0">
+              <point x="559" y="11103" />
+              <point x="559" y="10703" />
+              <point x="571" y="10703" />
+              <point x="571" y="9864" />
+            </connector>
+          </ddscontrol>
+        </dds>
+      </Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowFriendlyNames</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:ShowRelationshipNames</Name>
+      <Value>false</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:UseDiagramDefaultLayout</Name>
+      <Value>true</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortLeft</Name>
+      <Value>-1100</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramViewPortTop</Name>
+      <Value>-1239</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingLeft</Name>
+      <Value>131</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramBoundingTop</Name>
+      <Value>760</Value>
+    </Annotation>
+    <Annotation>
+      <Name>http://schemas.microsoft.com/DataWarehouse/Designer/1.0:DiagramZoom</Name>
+      <Value>75</Value>
+    </Annotation>
+  </Annotations>
+  <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+  <State>Unprocessed</State>
+  <Dimensions>
+    <Dimension dwd:design-time-name="b08b6147-ad4c-4861-9968-452201b5dd73">
+      <ID>Salle</ID>
+      <Name>Salle</Name>
+      <DimensionID>Salle</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="516039de-ea11-4075-8d29-343736b9669c">
+          <AttributeID>Salle Sk</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="35b0aea2-bf1b-467f-9e3b-e5692c535ac8">
+          <AttributeID>Code Salle</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="0567ac32-1c90-4717-967e-b8ad2ca5d8ef">
+          <AttributeID>Nom Salle</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="f7b2fb8b-8280-434a-9dc8-5af4d9f94c47">
+          <AttributeID>Etage</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="857262b2-b8ac-45a7-8eb1-f16cf6c871c6">
+          <AttributeID>Surface m2</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="cb9abc71-e609-4cf3-b2ff-d2f58dad602f">
+          <AttributeID>Type Refroidissement</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="f5ab81eb-ded0-4c4a-a082-5662feaf6fe7">
+          <AttributeID>Date Mise Service</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="f239b04f-176b-4113-81c0-ec019cc2de97">
+          <AttributeID>Id Site</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="ce82424c-81d9-48ff-87c1-fcd443547b76">
+          <AttributeID>Nom Site</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="a3fa9646-cc0b-42a6-88ce-1e56d383a4ca">
+          <AttributeID>Ville</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="f9c4b389-bcce-4f96-b7a6-65096d93db5e">
+          <HierarchyID>Hiérarchie</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="949063cc-67d0-4061-9599-3bee06289539">
+      <ID>Technicien</ID>
+      <Name>Technicien</Name>
+      <DimensionID>Technicien</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="a77d2591-aaba-4a59-8fbc-52752c1d1ff8">
+          <AttributeID>Technicien Sk</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="d665ae9e-e749-4305-beb3-f85b5dbd8854">
+          <AttributeID>Nom Technicien</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="be22609a-26da-407a-8e44-821c4cb8cab1">
+          <AttributeID>Date Chargement</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension dwd:design-time-name="83d7fd4f-3cf3-4433-bdd7-4f34721eb47e">
+      <ID>Date</ID>
+      <Name>Date</Name>
+      <DimensionID>Date</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="a755bdcc-0414-4e34-ae70-0944e7a99d53">
+          <AttributeID>Date Sk</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="69edfdfa-c750-485a-9d78-49fd29abb384">
+          <AttributeID>Date Complete</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="eeb9bb4f-63e1-4b0a-abde-2e57e1173f7e">
+          <AttributeID>Jour</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="e1b906a9-57ab-4cad-b191-74d4dd22741f">
+          <AttributeID>Nom Jour</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="c8964b2a-cf3d-4170-8096-abfb5cdd344f">
+          <AttributeID>Est Weekend</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="9160bc87-13ee-472d-b36e-a4047468b181">
+          <AttributeID>Semaine Iso</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="8aa704b2-183e-4c92-8eb7-d4eb16ef9ff4">
+          <AttributeID>Mois</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="8206373d-917b-4656-8f36-0998cf2a51a3">
+          <AttributeID>Trimestre</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="7099a85d-47df-4b52-a004-472e720c35c0">
+          <AttributeID>Annee</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="5bda47c3-a26f-4f68-a48e-781837f8a0f7">
+          <HierarchyID>Hiérarchie</HierarchyID>
+        </Hierarchy>
+        <Hierarchy dwd:design-time-name="58386475-967f-497d-9fd3-116a82367d91">
+          <HierarchyID>Hiérarchie 1</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension dwd:design-time-name="00e54104-2fd5-411c-92a4-ca1c2d3c419f">
+      <ID>Serveur</ID>
+      <Name>Serveur</Name>
+      <DimensionID>Serveur</DimensionID>
+      <Attributes>
+        <Attribute dwd:design-time-name="40ae8e2a-e440-4bcd-847a-5e2f49208bb2">
+          <AttributeID>Serveur Sk</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="0f824697-9d08-4dd6-b23d-6d45250eb652">
+          <AttributeID>Hostname</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="f5f9f165-bb28-4b59-a033-2527106deeca">
+          <AttributeID>Modele</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="e6eaa651-9933-4793-a0b7-5524c450b202">
+          <AttributeID>Role Serveur</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="bdaebbd0-fb20-49f7-8cc3-9e8a9400f211">
+          <AttributeID>Nb Coeurs</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="82a182f1-8541-432f-af43-c7a25a60558c">
+          <AttributeID>Puissance Nominale W</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="330dffe4-a022-43e7-b2cc-3129e1bfb781">
+          <AttributeID>Date Installation</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="2a40dd0e-c84e-4f03-9840-d41ebdb27248">
+          <AttributeID>Date Hors Service</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="0ad1e887-edf6-4e84-af66-981fc269cdab">
+          <AttributeID>Statut</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="8a295855-c703-493f-a464-ce48bad62235">
+          <AttributeID>Id Baie</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="5b5570bb-f43b-40c1-a4b3-4016f3768fd0">
+          <AttributeID>Numero Baie</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="023f7ce5-4fbb-4d98-b77b-8c021910a9d2">
+          <AttributeID>Capacite U</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="c11a6cf8-f96c-413f-884b-f7cbaf50b370">
+          <AttributeID>Puissance Max Kw</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="e5e31345-39a4-4f46-aef0-62d944c941c1">
+          <AttributeID>Code Salle</AttributeID>
+        </Attribute>
+        <Attribute dwd:design-time-name="d70bc74f-828d-4bc0-be2f-ecacce8c8524">
+          <AttributeID>Id Serveur</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy dwd:design-time-name="43f2ef6c-f39d-4bbb-a2ee-2b27bb7620d8">
+          <HierarchyID>Hiérarchie</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+  </Dimensions>
+  <MeasureGroups>
+    <MeasureGroup dwd:design-time-name="447bb180-8a74-4275-b0ed-87ff0da4e743">
+      <ID>Controle Froid</ID>
+      <Name>Controle Froid</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="b340ae99-2574-45df-9394-26d2e58e2563">
+          <ID>Temperature Ambiante C</ID>
+          <Name>Temp Ambiante Sum</Name>
+          <Source dwd:design-time-name="a6be23c0-cde5-4e2a-bb09-d4c94e42159a">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="41aef121-8349-45e7-a655-7ca3a0dc6a80">
+              <TableID>dbo_FAIT_CONTROLE_FROID</TableID>
+              <ColumnID>temperature_ambiante_c</ColumnID>
+            </Source>
+          </Source>
+          <Visible>false</Visible>
+        </Measure>
+        <Measure dwd:design-time-name="c8040fa5-ecfd-4976-bc8c-5500da1f6e70">
+          <ID>Humidite Pct</ID>
+          <Name>Humidite Sum</Name>
+          <Source dwd:design-time-name="89328fb4-53ab-4a92-93c6-e9d3b809592b">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="6874178a-abe4-4846-917a-ba5ed3c1ac06">
+              <TableID>dbo_FAIT_CONTROLE_FROID</TableID>
+              <ColumnID>humidite_pct</ColumnID>
+            </Source>
+          </Source>
+          <Visible>false</Visible>
+        </Measure>
+        <Measure dwd:design-time-name="6070faf7-f881-4f0b-964e-30ba8842a25c">
+          <ID>Energie Froid Kwh</ID>
+          <Name>Energie Froid Kwh</Name>
+          <Source dwd:design-time-name="473d1ba3-371f-4af5-8995-c33a9a730c4f">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="8a1a769c-0f26-41e5-a132-609e5e80183a">
+              <TableID>dbo_FAIT_CONTROLE_FROID</TableID>
+              <ColumnID>energie_froid_kwh</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="6f277cae-c784-4007-b781-4517dbe981de">
+          <ID>Nb Controles</ID>
+          <Name>Nb Controles</Name>
+          <Source dwd:design-time-name="e1d067ec-93bf-4b77-9671-9b18fe23353f">
+            <DataType>UnsignedInt</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="a7a18253-5a41-4d8a-85c9-40c86fdb2174">
+              <TableID>dbo_FAIT_CONTROLE_FROID</TableID>
+              <ColumnID>nb_controles</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="80413e81-b87e-4588-9ad3-df4646d405e0">
+          <CubeDimensionID>Salle</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="38034522-bc28-41e7-85ec-2210723006b8">
+              <AttributeID>Salle Sk</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="3d75dcc4-24be-405c-b9fd-077b1d2e50b9">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="cbfa092c-9fb1-4349-81b3-cc469a61dfec">
+                    <TableID>dbo_FAIT_CONTROLE_FROID</TableID>
+                    <ColumnID>salle_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="e804ba7d-096b-4165-aaf4-d93e5ce7253d">
+          <CubeDimensionID>Technicien</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="cc9351a9-dd24-4f1e-981d-76ca5a648682">
+              <AttributeID>Technicien Sk</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="28a338d7-1bfa-44ba-bf98-718a779e97dd">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="6c9560c1-129f-4b66-a383-b3558487c292">
+                    <TableID>dbo_FAIT_CONTROLE_FROID</TableID>
+                    <ColumnID>technicien_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="a5e0cb88-0fff-4ba9-915e-127590e208b9">
+          <CubeDimensionID>Date</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="3a5e7117-916d-420f-8d11-5261db84b031">
+              <AttributeID>Date Sk</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="a8cc1659-db7f-402d-9297-e13baccfb407">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="79dd3b43-69bb-4526-abd4-4cb0888ba83a">
+                    <TableID>dbo_FAIT_CONTROLE_FROID</TableID>
+                    <ColumnID>date_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+    <MeasureGroup dwd:design-time-name="1f47b462-1974-4868-b58b-175706cb7178">
+      <ID>Releve Jour</ID>
+      <Name>Releve Jour</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <LastProcessed>0001-01-01T00:00:00Z</LastProcessed>
+      <State>Unprocessed</State>
+      <Measures>
+        <Measure dwd:design-time-name="dd53c3a4-6491-4fea-9875-170f87b3b1c8">
+          <ID>Nb Releves</ID>
+          <Name>Nb Releves</Name>
+          <Source dwd:design-time-name="7ae4fc87-beaa-4e19-ac5f-0f43db4721bd">
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="4f9d7bb3-903c-421f-89ba-c4cd7e5d6c2f">
+              <TableID>dbo_FAIT_RELEVE_JOUR</TableID>
+              <ColumnID>nb_releves</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="99381493-c866-4712-98d3-bdb0334e2c29">
+          <ID>Charge Cpu Moy Pct</ID>
+          <Name>Charge Cpu Moy Sum</Name>
+          <Source dwd:design-time-name="3dc553a3-b40a-467a-b48f-ceae8cc05fb7">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="55c6525c-de56-4e60-b235-104ba8bb9567">
+              <TableID>dbo_FAIT_RELEVE_JOUR</TableID>
+              <ColumnID>charge_cpu_moy_pct</ColumnID>
+            </Source>
+          </Source>
+          <Visible>false</Visible>
+        </Measure>
+        <Measure dwd:design-time-name="fd5b263f-585b-4ebf-9b63-e7c9f2297621">
+          <ID>Charge Cpu Max Pct</ID>
+          <Name>Charge Cpu Max Pct</Name>
+          <AggregateFunction>Max</AggregateFunction>
+          <Source dwd:design-time-name="575e0a97-ae3d-4b0d-ba51-8c9aa5c05ba6">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="aa01bde3-44c4-4eb3-bcc8-8757314b3826">
+              <TableID>dbo_FAIT_RELEVE_JOUR</TableID>
+              <ColumnID>charge_cpu_max_pct</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="ee0828af-2197-4ba0-a345-129f501cd8f4">
+          <ID>Charge Cpu Min Pct</ID>
+          <Name>Charge Cpu Min Pct</Name>
+          <AggregateFunction>Min</AggregateFunction>
+          <Source dwd:design-time-name="95ddcfa3-4429-44c6-9879-65a8aafd8aec">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="3e73d599-7ce2-4b91-85fe-d4da41a8b480">
+              <TableID>dbo_FAIT_RELEVE_JOUR</TableID>
+              <ColumnID>charge_cpu_min_pct</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="8be19fd5-2173-4fb4-9a39-e570edba9eec">
+          <ID>Temperature Moy C</ID>
+          <Name>Temperature Moy Sum</Name>
+          <Source dwd:design-time-name="26baf8ab-7a63-47a4-ab66-1141907f964a">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="c49a7deb-13f3-4e43-a7d2-cbd98d419d3f">
+              <TableID>dbo_FAIT_RELEVE_JOUR</TableID>
+              <ColumnID>temperature_moy_c</ColumnID>
+            </Source>
+          </Source>
+          <Visible>false</Visible>
+        </Measure>
+        <Measure dwd:design-time-name="c2b3a694-64df-43dd-9d0b-c920bec7aaf2">
+          <ID>Temperature Max C</ID>
+          <Name>Temperature Max C</Name>
+          <AggregateFunction>Max</AggregateFunction>
+          <Source dwd:design-time-name="5bc9ed60-6070-47a5-8e05-021a7aae102e">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="37ed0782-dcb0-4952-9d1f-d33ad8e59b94">
+              <TableID>dbo_FAIT_RELEVE_JOUR</TableID>
+              <ColumnID>temperature_max_c</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="796ccb91-73dd-4b4d-bf52-c21678e2694e">
+          <ID>Temperature Min C</ID>
+          <Name>Temperature Min C</Name>
+          <AggregateFunction>Min</AggregateFunction>
+          <Source dwd:design-time-name="c5b761ad-0332-4040-bd28-bfb8e3fbcb58">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="7a18c7e2-e1ee-4a97-b0b8-1cdee37d251e">
+              <TableID>dbo_FAIT_RELEVE_JOUR</TableID>
+              <ColumnID>temperature_min_c</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="8a07210c-b32c-4667-b515-74b34205afc5">
+          <ID>Consommation Moy W</ID>
+          <Name>Consommation Moy Sum</Name>
+          <Source dwd:design-time-name="6574243e-8857-4dc5-b562-302a5f8d6ec6">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="262e5e73-47ab-4571-bdf6-b1e735890c12">
+              <TableID>dbo_FAIT_RELEVE_JOUR</TableID>
+              <ColumnID>consommation_moy_w</ColumnID>
+            </Source>
+          </Source>
+          <Visible>false</Visible>
+        </Measure>
+        <Measure dwd:design-time-name="e345ab75-290f-48ad-b60b-c5bb70bc1452">
+          <ID>Consommation Max W</ID>
+          <Name>Consommation Max W</Name>
+          <AggregateFunction>Max</AggregateFunction>
+          <Source dwd:design-time-name="2d9d0e58-1e7f-4e21-96b2-38c19c6b53da">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="e8412e0b-9d5d-482f-bca0-e1c6855d9da5">
+              <TableID>dbo_FAIT_RELEVE_JOUR</TableID>
+              <ColumnID>consommation_max_w</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="8be1d54b-12d1-409b-a88d-699d228e996d">
+          <ID>Consommation Totale W</ID>
+          <Name>Consommation Totale W</Name>
+          <Source dwd:design-time-name="a6237825-ec9d-4452-a6a0-06cce7aefb52">
+            <DataType>Double</DataType>
+            <Source xsi:type="ColumnBinding" dwd:design-time-name="28d364c1-9915-405c-8a14-2557317eb891">
+              <TableID>dbo_FAIT_RELEVE_JOUR</TableID>
+              <ColumnID>consommation_totale_w</ColumnID>
+            </Source>
+          </Source>
+        </Measure>
+        <Measure dwd:design-time-name="efe01019-ab7f-457c-94e3-83bc681e347c">
+          <ID>Releve Jour Nombre</ID>
+          <Name>Releve Jour Nombre</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <Source dwd:design-time-name="c0af8f93-ab74-440f-8543-9ddeaf89fde8">
+            <DataType>Integer</DataType>
+            <DataSize>4</DataSize>
+            <Source xsi:type="RowBinding" dwd:design-time-name="4e61fee8-9c5c-4c6a-8f3c-302a2f144a39">
+              <TableID>dbo_FAIT_RELEVE_JOUR</TableID>
+            </Source>
+          </Source>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="496d0e6f-eda1-46a9-a961-2eea49e93184">
+          <CubeDimensionID>Salle</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="536a3a5b-7d6e-48b3-bd32-b49226bf9719">
+              <AttributeID>Salle Sk</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="e3b886dd-aef7-4c28-9322-016ab48f3931">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="039b649c-0ab1-432b-a032-b73a590896ff">
+                    <TableID>dbo_FAIT_RELEVE_JOUR</TableID>
+                    <ColumnID>salle_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="7369a656-03c1-4bd4-ad84-e9ddf6f3cd4d">
+          <CubeDimensionID>Serveur</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="5f07f824-356c-46fd-858d-ba07fe4e6fc9">
+              <AttributeID>Serveur Sk</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="98c9830c-9cd5-4a44-a7b5-349e6d021a81">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="460c8813-6577-4d03-88c2-a19f5e208316">
+                    <TableID>dbo_FAIT_RELEVE_JOUR</TableID>
+                    <ColumnID>serveur_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension" dwd:design-time-name="f378c371-0616-4523-acdb-019bc0f181df">
+          <CubeDimensionID>Date</CubeDimensionID>
+          <Attributes>
+            <Attribute dwd:design-time-name="f5b28e83-563f-4caf-96b7-f7c1ddd8361a">
+              <AttributeID>Date Sk</AttributeID>
+              <KeyColumns>
+                <KeyColumn dwd:design-time-name="b77ff9c9-956b-4115-b9a2-db87599b8d80">
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding" dwd:design-time-name="f0be57da-a5e0-4625-91b1-a9df39b395bf">
+                    <TableID>dbo_FAIT_RELEVE_JOUR</TableID>
+                    <ColumnID>date_sk</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <Partitions />
+    </MeasureGroup>
+  </MeasureGroups>
+  <Source dwd:design-time-name="b1eed87b-ed53-40ab-95b3-ce95a75b3766">
+    <DataSourceViewID>DSV_BI06_DW</DataSourceViewID>
+  </Source>
+  <MdxScripts>
+    <MdxScript dwd:design-time-name="0892e4f5-d55d-4faa-ae01-83f7f1fa3794">
+      <ID>MdxScript</ID>
+      <Name>MdxScript</Name>
+      <CreatedTimestamp>0001-01-01T00:00:00Z</CreatedTimestamp>
+      <LastSchemaUpdate>0001-01-01T00:00:00Z</LastSchemaUpdate>
+      <Commands>
+        <Command>
+          <Text>/*
+La commande CALCULATE contrôle l'agrégation des cellules feuilles dans le cube.
+Si la commande CALCULATE est supprimée ou modifiée, les données au sein du cube sont affectées.
+Vous devez modifier cette commande uniquement si vous spécifiez manuellement la façon dont le cube est agrégé.
+*/
+CALCULATE;
+
+/* 1. Energie IT estimee en kWh (6 releves de 4 h par jour =&gt; W * 4 / 1000) */
+CREATE MEMBER CURRENTCUBE.[Measures].[Energie IT kWh]
+ AS IIF(IsEmpty([Measures].[Consommation Totale W]),
+    NULL,
+    ([Measures].[Consommation Totale W] * 4) / 1000),
+FORMAT_STRING = "#,##0.00",
+VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Releve Jour' ;
+
+/* 2. Moyennes exactes sur tous les axes (Releve Jour) */
+CREATE MEMBER CURRENTCUBE.[Measures].[Consommation Moy W]
+ AS IIF(IsEmpty([Measures].[Nb Releves]) OR [Measures].[Nb Releves] = 0,
+    NULL,
+    [Measures].[Consommation Totale W] / [Measures].[Nb Releves]),
+FORMAT_STRING = "#,##0.00",
+VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Releve Jour' ;
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Charge Cpu Moy Pct]
+ AS IIF(IsEmpty([Measures].[Releve Jour Nombre]) OR [Measures].[Releve Jour Nombre] = 0,
+    NULL,
+    [Measures].[Charge Cpu Moy Sum] / [Measures].[Releve Jour Nombre]),
+FORMAT_STRING = "0.00",
+VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Releve Jour' ;
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Temperature Moy C]
+ AS IIF(IsEmpty([Measures].[Releve Jour Nombre]) OR [Measures].[Releve Jour Nombre] = 0,
+    NULL,
+    [Measures].[Temperature Moy Sum] / [Measures].[Releve Jour Nombre]),
+FORMAT_STRING = "0.00",
+VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Releve Jour' ;
+
+/* 3. Moyennes exactes sur tous les axes (Controle Froid) */
+CREATE MEMBER CURRENTCUBE.[Measures].[Temperature Ambiante C]
+ AS IIF(IsEmpty([Measures].[Nb Controles]) OR [Measures].[Nb Controles] = 0,
+    NULL,
+    [Measures].[Temp Ambiante Sum] / [Measures].[Nb Controles]),
+FORMAT_STRING = "0.00",
+VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Controle Froid' ;
+
+CREATE MEMBER CURRENTCUBE.[Measures].[Humidite Pct]
+ AS IIF(IsEmpty([Measures].[Nb Controles]) OR [Measures].[Nb Controles] = 0,
+    NULL,
+    [Measures].[Humidite Sum] / [Measures].[Nb Controles]),
+FORMAT_STRING = "0.00",
+VISIBLE = 1, ASSOCIATED_MEASURE_GROUP = 'Controle Froid' ;
+</Text>
+        </Command>
+      </Commands>
+    </MdxScript>
+  </MdxScripts>
+  <Kpis>
+    <Kpi dwd:design-time-name="d2ea0acc-572f-4250-bc65-407ad417b552">
+      <ID>Indicateur de performance clé</ID>
+      <Name>KPI_Charge_CPU</Name>
+      <AssociatedMeasureGroupID>Releve Jour</AssociatedMeasureGroupID>
+      <Value>[Measures].[Charge Cpu Moy Pct]
+</Value>
+      <Goal>55
+</Goal>
+      <Status>CASE
+    WHEN IsEmpty([Measures].[Nb Releves]) OR [Measures].[Nb Releves] = 0 THEN NULL
+    WHEN [Measures].[Charge Cpu Moy Pct] &gt;= 40 AND [Measures].[Charge Cpu Moy Pct] &lt;= 75 THEN 1
+    WHEN [Measures].[Charge Cpu Moy Pct] &lt; 40 THEN 0
+    ELSE -1
+END
+</Status>
+      <TrendGraphic>Standard Arrow</TrendGraphic>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+    <Kpi dwd:design-time-name="dd0cded5-9694-489a-a2eb-69aa555ac5b7">
+      <ID>Indicateur de performance clé 1</ID>
+      <Name>KPI_Temperature_Serveur</Name>
+      <AssociatedMeasureGroupID>Releve Jour</AssociatedMeasureGroupID>
+      <Value>[Measures].[Temperature Moy C]
+</Value>
+      <Goal>35
+</Goal>
+      <Status>CASE
+    WHEN IsEmpty([Measures].[Nb Releves]) OR [Measures].[Nb Releves] = 0 THEN NULL
+    WHEN [Measures].[Temperature Moy C] &lt;= 38 THEN 1
+    WHEN [Measures].[Temperature Moy C] &lt;= 42 THEN 0
+    ELSE -1
+END
+</Status>
+      <TrendGraphic>Standard Arrow</TrendGraphic>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+    <Kpi dwd:design-time-name="463b7783-b879-43d3-b118-b2ac85a07f99">
+      <ID>Indicateur de performance clé 2</ID>
+      <Name>KPI_Consommation_IT</Name>
+      <AssociatedMeasureGroupID>Releve Jour</AssociatedMeasureGroupID>
+      <Value>[Measures].[Consommation Moy W]
+</Value>
+      <Goal>350</Goal>
+      <Status>CASE
+    WHEN IsEmpty([Measures].[Nb Releves]) OR [Measures].[Nb Releves] = 0 THEN NULL
+    WHEN [Measures].[Consommation Moy W] &lt;= 360 THEN 1
+    WHEN [Measures].[Consommation Moy W] &lt;= 400 THEN 0
+    ELSE -1
+END
+</Status>
+      <TrendGraphic>Standard Arrow</TrendGraphic>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+    <Kpi dwd:design-time-name="e1057faf-5de8-4898-9306-f3fa3a55353c">
+      <ID>Indicateur de performance clé 3</ID>
+      <Name>KPI_Etat_Refroidissement</Name>
+      <AssociatedMeasureGroupID>Controle Froid</AssociatedMeasureGroupID>
+      <Value>[Measures].[Temperature Ambiante C]
+</Value>
+      <Goal>24</Goal>
+      <Status>CASE
+    WHEN IsEmpty([Measures].[Nb Controles]) OR [Measures].[Nb Controles] = 0 THEN NULL
+    WHEN [Measures].[Temperature Ambiante C] &lt;= 25
+         AND [Measures].[Humidite Pct] &gt;= 40
+         AND [Measures].[Humidite Pct] &lt;= 55 THEN 1
+    WHEN [Measures].[Temperature Ambiante C] &lt;= 27
+         AND [Measures].[Humidite Pct] &gt;= 35
+         AND [Measures].[Humidite Pct] &lt;= 60 THEN 0
+    ELSE -1
+END
+</Status>
+      <TrendGraphic>Standard Arrow</TrendGraphic>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+  </Kpis>
+</Cube>

@@ -1,0 +1,49 @@
+WITH
+  MEMBER [Measures].[Nb_Salles_Actives] AS
+    Count(Filter([Salle].[Code Salle].[Code Salle].MEMBERS,
+      NOT IsEmpty([Measures].[Nb Releves])))
+  MEMBER [Measures].[Froid_NULL] AS
+    Count(Filter([Salle].[Code Salle].[Code Salle].MEMBERS,
+      NOT IsEmpty([Measures].[Nb Releves]) AND IsEmpty(KPIStatus("KPI_Etat_Refroidissement"))))
+  MEMBER [Measures].[Froid_Vert] AS
+    Count(Filter([Salle].[Code Salle].[Code Salle].MEMBERS,
+      NOT IsEmpty(KPIStatus("KPI_Etat_Refroidissement")) AND KPIStatus("KPI_Etat_Refroidissement") = 1))
+  MEMBER [Measures].[Froid_Jaune] AS
+    Count(Filter([Salle].[Code Salle].[Code Salle].MEMBERS,
+      NOT IsEmpty(KPIStatus("KPI_Etat_Refroidissement")) AND KPIStatus("KPI_Etat_Refroidissement") = 0))
+  MEMBER [Measures].[Froid_Rouge] AS
+    Count(Filter([Salle].[Code Salle].[Code Salle].MEMBERS,
+      NOT IsEmpty(KPIStatus("KPI_Etat_Refroidissement")) AND KPIStatus("KPI_Etat_Refroidissement") = -1))
+  MEMBER [Measures].[CPU_Jaune] AS
+    Count(Filter([Salle].[Code Salle].[Code Salle].MEMBERS,
+      NOT IsEmpty(KPIStatus("KPI_Charge_CPU")) AND KPIStatus("KPI_Charge_CPU") = 0))
+  MEMBER [Measures].[CPU_Rouge] AS
+    Count(Filter([Salle].[Code Salle].[Code Salle].MEMBERS,
+      NOT IsEmpty(KPIStatus("KPI_Charge_CPU")) AND KPIStatus("KPI_Charge_CPU") = -1))
+  MEMBER [Measures].[Temp_Jaune] AS
+    Count(Filter([Salle].[Code Salle].[Code Salle].MEMBERS,
+      NOT IsEmpty(KPIStatus("KPI_Temperature_Serveur")) AND KPIStatus("KPI_Temperature_Serveur") = 0))
+  MEMBER [Measures].[Temp_Rouge] AS
+    Count(Filter([Salle].[Code Salle].[Code Salle].MEMBERS,
+      NOT IsEmpty(KPIStatus("KPI_Temperature_Serveur")) AND KPIStatus("KPI_Temperature_Serveur") = -1))
+  MEMBER [Measures].[Conso_Jaune] AS
+    Count(Filter([Salle].[Code Salle].[Code Salle].MEMBERS,
+      NOT IsEmpty(KPIStatus("KPI_Consommation_IT")) AND KPIStatus("KPI_Consommation_IT") = 0))
+  MEMBER [Measures].[Conso_Rouge] AS
+    Count(Filter([Salle].[Code Salle].[Code Salle].MEMBERS,
+      NOT IsEmpty(KPIStatus("KPI_Consommation_IT")) AND KPIStatus("KPI_Consommation_IT") = -1))
+SELECT
+  {
+    [Measures].[Nb_Salles_Actives],
+    [Measures].[Froid_NULL],
+    [Measures].[Froid_Vert],
+    [Measures].[Froid_Jaune],
+    [Measures].[Froid_Rouge],
+    [Measures].[CPU_Jaune],
+    [Measures].[CPU_Rouge],
+    [Measures].[Temp_Jaune],
+    [Measures].[Temp_Rouge],
+    [Measures].[Conso_Jaune],
+    [Measures].[Conso_Rouge]
+  } ON COLUMNS
+FROM [BI06_Cube];

@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="localhost.BI06_DW"
+  DTS:DTSID="{B3A9CADE-AC13-4CBB-84B7-56A5E59BB283}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=BI06_DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-BI06_SSIS-{B3A9CADE-AC13-4CBB-84B7-56A5E59BB283}localhost.BI06_DW;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

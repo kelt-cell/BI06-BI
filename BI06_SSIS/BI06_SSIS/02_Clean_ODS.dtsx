@@ -1,0 +1,2806 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/20/2026 12:11:36 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="KELT"
+  DTS:CreatorName="KELT\hp"
+  DTS:DTSID="{A4EE22A3-189D-4186-B6A4-5ACCE4890AC5}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="02_Clean_ODS"
+  DTS:PackageType="5"
+  DTS:VersionBuild="17"
+  DTS:VersionGUID="{A7775370-2A8D-4E63-9219-4D5CDC496D90}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EA8B3831-FE03-4E9F-B2AF-6C1FDDDEE99B}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbInserees">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{555B5D29-091E-4ABD-8692-BB5069F525E1}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLues">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BE3B8DFC-9056-42E4-8F19-089D81F98636}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbRejetees">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT_Clean_CSV"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{EA5757EA-D689-43A4-9A53-B82AFDF93F4C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT_Clean_CSV"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT_Clean_CSV\CS_Regles"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Fractionnement conditionnel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Achemine des lignes de données vers différentes sorties, selon le contexte des données. Utilisez des conditions (expressions SSIS) pour spécifier les lignes qui seront acheminées. Par exemple, séparez les enregistrements qui doivent être nettoyés de ceux qui sont prêts à être chargés ou acheminez uniquement un sous-ensemble d'enregistrements."
+              name="CS_Regles"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Clean_CSV\CS_Regles.Inputs[Entrée de fractionnement conditionnel]"
+                  description="Entrée vers la transformation de fractionnement conditionnel"
+                  name="Entrée de fractionnement conditionnel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\CS_Regles.Inputs[Entrée de fractionnement conditionnel].Columns[statut_ligne]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="statut_ligne"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[statut_ligne]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Clean_CSV\CS_Regles.Outputs[Rejets_CSV]"
+                  description="Sortie 1 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Rejets_CSV"
+                  synchronousInputId="Package\DFT_Clean_CSV\CS_Regles.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">#{Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[statut_ligne]} != "VALIDE"</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">statut_ligne != "VALIDE"</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Clean_CSV\CS_Regles.Outputs[A_Verifier_Salle]"
+                  description="Sortie par défaut de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  name="A_Verifier_Salle"
+                  synchronousInputId="Package\DFT_Clean_CSV\CS_Regles.Inputs[Entrée de fractionnement conditionnel]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Clean_CSV\CS_Regles.Outputs[Sortie d'erreur de fractionnement conditionnel]"
+                  description="Sortie d'erreur de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de fractionnement conditionnel"
+                  synchronousInputId="Package\DFT_Clean_CSV\CS_Regles.Inputs[Entrée de fractionnement conditionnel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\CS_Regles.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Clean_CSV\CS_Regles.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\CS_Regles.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Clean_CSV\CS_Regles.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Clean_CSV\DC_Motif_C09"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="DC_Motif_C09"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT_Clean_CSV\DC_Motif_C09.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DC_Motif_C09.Inputs[Entrée de colonne dérivée].Columns[type_anomalie]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="40"
+                      cachedName="type_anomalie"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[type_anomalie]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_STR,40,1252)"SALLE_INCONNUE"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,40,1252)"SALLE_INCONNUE"</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DC_Motif_C09.Inputs[Entrée de colonne dérivée].Columns[motif_rejet]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="motif_rejet"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[motif_rejet]"
+                      truncationRowDisposition="FailComponent"
+                      usageType="readWrite">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_WSTR,250)"C09 - Code salle absent du referentiel OLTP"</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,250)"C09 - Code salle absent du referentiel OLTP"</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Clean_CSV\DC_Motif_C09.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\DFT_Clean_CSV\DC_Motif_C09.Inputs[Entrée de colonne dérivée]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Clean_CSV\DC_Motif_C09.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\DFT_Clean_CSV\DC_Motif_C09.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\DC_Motif_C09.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Clean_CSV\DC_Motif_C09.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\DC_Motif_C09.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Clean_CSV\DC_Motif_C09.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Clean_CSV\DST_ODS_Propre"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="DST_ODS_Propre"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[ods_controles_refroidissement]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Connections[OleDbConnection]"
+                  connectionManagerID="{14141B36-DE8B-4B6D-865E-D9F599D6567F}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.BI06_ODS]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].Columns[ref_controle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="ref_controle"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[ref_controle]"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[ref_controle]" />
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].Columns[code_salle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="7"
+                      cachedName="code_salle"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[code_salle]"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[code_salle]" />
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].Columns[date_controle]"
+                      cachedDataType="dbDate"
+                      cachedName="date_controle"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[date_controle]"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[date_controle]" />
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].Columns[technicien]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="technicien"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[technicien]"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[technicien]" />
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].Columns[temperature_ambiante_c]"
+                      cachedDataType="numeric"
+                      cachedName="temperature_ambiante_c"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[temperature_ambiante_c]"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[temperature_ambiante_c]" />
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].Columns[humidite_pct]"
+                      cachedDataType="numeric"
+                      cachedName="humidite_pct"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[humidite_pct]"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[humidite_pct]" />
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].Columns[energie_froid_kwh]"
+                      cachedDataType="numeric"
+                      cachedName="energie_froid_kwh"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[energie_froid_kwh]"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[energie_froid_kwh]" />
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].Columns[statut_controle]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="statut_controle"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[statut_controle]"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[statut_controle]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[ref_controle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="ref_controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[code_salle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="code_salle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[date_controle]"
+                      dataType="dbDate"
+                      name="date_controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[technicien]"
+                      dataType="wstr"
+                      length="50"
+                      name="technicien" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[temperature_ambiante_c]"
+                      dataType="numeric"
+                      name="temperature_ambiante_c"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[humidite_pct]"
+                      dataType="numeric"
+                      name="humidite_pct"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[energie_froid_kwh]"
+                      dataType="numeric"
+                      name="energie_froid_kwh"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[statut_controle]"
+                      dataType="wstr"
+                      length="20"
+                      name="statut_controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB].ExternalColumns[date_chargement]"
+                      dataType="dbTimeStamp2"
+                      name="date_chargement" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Clean_CSV\DST_ODS_Propre.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\DST_ODS_Propre.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Clean_CSV\DST_ODS_Propre.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Clean_CSV\DST_Quarantaine"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="DST_Quarantaine"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[etl_quarantaine_controles]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Clean_CSV\DST_Quarantaine.Connections[OleDbConnection]"
+                  connectionManagerID="{14141B36-DE8B-4B6D-865E-D9F599D6567F}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.BI06_ODS]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].Columns[nom_source]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="nom_source"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[nom_source]"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[nom_source]" />
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].Columns[ref_controle_brut]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ref_controle_brut"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[ref_controle_brut]"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[ref_controle_brut]" />
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].Columns[code_salle_brut]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="code_salle_brut"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[code_salle_brut]"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[code_salle_brut]" />
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].Columns[date_controle_brute]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="date_controle_brute"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[date_controle_brute]"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[date_controle_brute]" />
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].Columns[energie_froid_brute]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="energie_froid_brute"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[energie_froid_brute]"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[energie_froid_brute]" />
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].Columns[ligne_brute]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="ligne_brute"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[ligne_brute]"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[ligne_brute]" />
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].Columns[type_anomalie]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="40"
+                      cachedName="type_anomalie"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[type_anomalie]"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[type_anomalie]" />
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].Columns[motif_rejet]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="motif_rejet"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[motif_rejet]"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[motif_rejet]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[id_rejet]"
+                      dataType="i4"
+                      name="id_rejet" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[nom_source]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="nom_source" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[ref_controle_brut]"
+                      dataType="wstr"
+                      length="50"
+                      name="ref_controle_brut" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[code_salle_brut]"
+                      dataType="wstr"
+                      length="50"
+                      name="code_salle_brut" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[date_controle_brute]"
+                      dataType="wstr"
+                      length="50"
+                      name="date_controle_brute" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[energie_froid_brute]"
+                      dataType="wstr"
+                      length="50"
+                      name="energie_froid_brute" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[ligne_brute]"
+                      dataType="wstr"
+                      length="500"
+                      name="ligne_brute" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[type_anomalie]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      name="type_anomalie" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[motif_rejet]"
+                      dataType="wstr"
+                      length="250"
+                      name="motif_rejet" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB].ExternalColumns[date_detection]"
+                      dataType="dbTimeStamp2"
+                      name="date_detection" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Clean_CSV\DST_Quarantaine.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Clean_CSV\DST_Quarantaine.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\DST_Quarantaine.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Clean_CSV\DST_Quarantaine.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Clean_CSV\LKP_Salle"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="LKP_Salle"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from [dbo].[stg_SALLE]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (select * from [dbo].[stg_SALLE]) [refTable]
+where [refTable].[code_salle] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="code_salle" dataType="DT_STR" length="7" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="nom" dataType="DT_WSTR" length="80" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="id_site" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="etage" dataType="DT_I2" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="surface_m2" dataType="DT_NUMERIC" length="0" precision="7" scale="2" codePage="0"/&gt;&lt;referenceColumn name="type_refroidissement" dataType="DT_WSTR" length="30" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="date_mise_service" dataType="DT_DBDATE" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[code_salle]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Clean_CSV\LKP_Salle.Connections[OleDbConnection]"
+                  connectionManagerID="{14141B36-DE8B-4B6D-865E-D9F599D6567F}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.BI06_ODS]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT_Clean_CSV\LKP_Salle.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\LKP_Salle.Inputs[Entrée de recherche].Columns[code_salle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="7"
+                      cachedName="code_salle"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[code_salle]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">code_salle</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Clean_CSV\LKP_Salle.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\DFT_Clean_CSV\LKP_Salle.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Clean_CSV\LKP_Salle.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\DFT_Clean_CSV\LKP_Salle.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT_Clean_CSV\LKP_Salle.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\DFT_Clean_CSV\LKP_Salle.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\LKP_Salle.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Clean_CSV\LKP_Salle.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\LKP_Salle.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Clean_CSV\LKP_Salle.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Clean_CSV\RC_Lues"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="RC_Lues">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbLues</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT_Clean_CSV\RC_Lues.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Clean_CSV\RC_Lues.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT_Clean_CSV\RC_Lues.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Clean_CSV\RC_Rejets"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="RC_Rejets">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbRejetees</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT_Clean_CSV\RC_Rejets.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Clean_CSV\RC_Rejets.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT_Clean_CSV\RC_Rejets.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Clean_CSV\RC_Valides"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="RC_Valides">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbInserees</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT_Clean_CSV\RC_Valides.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Clean_CSV\RC_Valides.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\DFT_Clean_CSV\RC_Valides.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Clean_CSV\SRC_CSV_Raw"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="SRC_CSV_Raw"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">WITH base AS (
+    SELECT
+        ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS ligne_id,
+        r.Ref_Controle, r.Code_Salle, r.Date_Controle, r.Technicien,
+        r.Temperature_Ambiante_C, r.Humidite_Pct, r.Energie_Froid_kWh, r.Statut_Controle,
+        NULLIF(UPPER(LTRIM(RTRIM(REPLACE(r.Ref_Controle, NCHAR(160), N' ')))), N'') AS ref_clean,
+        NULLIF(UPPER(LTRIM(RTRIM(REPLACE(r.Code_Salle,   NCHAR(160), N' ')))), N'') AS sal_clean,
+        NULLIF(LTRIM(RTRIM(REPLACE(r.Date_Controle,      NCHAR(160), N' '))), N'')  AS dt_clean,
+        NULLIF(LTRIM(RTRIM(REPLACE(r.Technicien,         NCHAR(160), N' '))), N'')  AS tech_clean,
+        NULLIF(LTRIM(RTRIM(REPLACE(REPLACE(r.Temperature_Ambiante_C, NCHAR(160), N''), N',', N'.'))), N'') AS tmp_txt,
+        NULLIF(LTRIM(RTRIM(REPLACE(REPLACE(r.Humidite_Pct,           NCHAR(160), N''), N',', N'.'))), N'') AS hum_txt,
+        NULLIF(LTRIM(RTRIM(REPLACE(REPLACE(r.Energie_Froid_kWh,      NCHAR(160), N''), N',', N'.'))), N'') AS en_txt,
+        NULLIF(LTRIM(RTRIM(REPLACE(r.Statut_Controle,    NCHAR(160), N' '))), N'')  AS st_clean
+    FROM dbo.stg_controles_refroidissement_raw r
+),
+typed AS (
+    SELECT
+        b.*,
+        CASE
+            WHEN b.dt_clean LIKE '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' THEN TRY_CONVERT(DATE, b.dt_clean, 23)
+            WHEN b.dt_clean LIKE '[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]' THEN TRY_CONVERT(DATE, b.dt_clean, 103)
+            WHEN b.dt_clean LIKE '[0-9][0-9]-[0-9][0-9]-[0-9][0-9][0-9][0-9]' THEN TRY_CONVERT(DATE, b.dt_clean, 105)
+        END AS date_clean,
+        TRY_CONVERT(DECIMAL(5,2), b.tmp_txt) AS temp_val,
+        TRY_CONVERT(DECIMAL(5,2), b.hum_txt) AS hum_val,
+        TRY_CONVERT(DECIMAL(8,2), b.en_txt)  AS en_val,
+        CASE WHEN b.st_clean COLLATE Latin1_General_CI_AI = N'valide' THEN N'Validé' ELSE b.st_clean END AS statut_final
+    FROM base b
+),
+ranked AS (
+    SELECT
+        t.*,
+        CONCAT(
+            ISNULL(t.sal_clean, N''), N'|',
+            ISNULL(CONVERT(NVARCHAR(10), t.date_clean, 23), N''), N'|',
+            ISNULL(t.tech_clean, N''), N'|',
+            ISNULL(CONVERT(NVARCHAR(20), t.temp_val), N''), N'|',
+            ISNULL(CONVERT(NVARCHAR(20), t.hum_val), N''), N'|',
+            ISNULL(CONVERT(NVARCHAR(20), t.en_val), N''), N'|',
+            ISNULL(t.statut_final, N'')
+        ) AS empreinte,
+        CASE WHEN t.ref_clean IS NOT NULL
+             THEN ROW_NUMBER() OVER (PARTITION BY t.ref_clean ORDER BY t.ligne_id)
+             ELSE 1
+        END AS rn_ref
+    FROM typed t
+),
+checked AS (
+    SELECT
+        k.*,
+        FIRST_VALUE(k.empreinte) OVER (PARTITION BY k.ref_clean ORDER BY k.ligne_id) AS prem_empreinte
+    FROM ranked k
+)
+SELECT
+    CAST('controles_refroidissement_externes.csv' AS VARCHAR(100)) AS nom_source,
+    CAST(LEFT(ISNULL(ref_clean, ''), 15) AS VARCHAR(15))           AS ref_controle,
+    CAST(CASE WHEN LEN(sal_clean) = 7 THEN sal_clean ELSE 'INVALID' END AS CHAR(7)) AS code_salle,
+    date_clean                                                     AS date_controle,
+    CAST(LEFT(ISNULL(tech_clean, N''), 50) AS NVARCHAR(50))        AS technicien,
+    temp_val                                                       AS temperature_ambiante_c,
+    hum_val                                                        AS humidite_pct,
+    en_val                                                         AS energie_froid_kwh,
+    CAST(LEFT(ISNULL(statut_final, N''), 20) AS NVARCHAR(20))      AS statut_controle,
+    CAST(LEFT(Ref_Controle, 50) AS NVARCHAR(50))                   AS ref_controle_brut,
+    CAST(LEFT(Code_Salle, 50) AS NVARCHAR(50))                     AS code_salle_brut,
+    CAST(LEFT(Date_Controle, 50) AS NVARCHAR(50))                  AS date_controle_brute,
+    CAST(LEFT(Energie_Froid_kWh, 50) AS NVARCHAR(50))              AS energie_froid_brute,
+    CAST(LEFT(CONCAT(Ref_Controle, N';', Code_Salle, N';', Date_Controle, N';', Technicien,
+                     N';', Temperature_Ambiante_C, N';', Humidite_Pct, N';', Energie_Froid_kWh,
+                     N';', Statut_Controle), 500) AS NVARCHAR(500)) AS ligne_brute,
+    CAST(CASE
+        WHEN ref_clean IS NULL OR ref_clean NOT LIKE 'CTL-[0-9][0-9][0-9]' THEN 'QUARANTAINE'
+        WHEN rn_ref &gt; 1 AND empreinte = prem_empreinte                     THEN 'REJET'
+        WHEN rn_ref &gt; 1 AND empreinte &lt;&gt; prem_empreinte                    THEN 'QUARANTAINE'
+        WHEN date_clean IS NULL OR date_clean &lt; '20260101' OR date_clean &gt; '20260630' THEN 'QUARANTAINE'
+        WHEN tmp_txt IS NULL OR hum_txt IS NULL OR en_txt IS NULL          THEN 'QUARANTAINE'
+        WHEN temp_val IS NULL OR hum_val IS NULL OR en_val IS NULL         THEN 'QUARANTAINE'
+        WHEN temp_val &lt; 0 OR temp_val &gt; 50 OR hum_val &lt; 0 OR hum_val &gt; 100 OR en_val &lt; 0 THEN 'QUARANTAINE'
+        WHEN statut_final IS NULL OR statut_final &lt;&gt; N'Validé'             THEN 'QUARANTAINE'
+        ELSE 'VALIDE'
+    END AS VARCHAR(15)) AS statut_ligne,
+    CAST(CASE
+        WHEN ref_clean IS NULL OR ref_clean NOT LIKE 'CTL-[0-9][0-9][0-9]' THEN 'REF_INVALIDE'
+        WHEN rn_ref &gt; 1 AND empreinte = prem_empreinte                     THEN 'DOUBLON_EXACT'
+        WHEN rn_ref &gt; 1 AND empreinte &lt;&gt; prem_empreinte                    THEN 'COLLISION_REF'
+        WHEN date_clean IS NULL OR date_clean &lt; '20260101' OR date_clean &gt; '20260630' THEN 'DATE_INVALIDE'
+        WHEN tmp_txt IS NULL OR hum_txt IS NULL OR en_txt IS NULL          THEN 'VALEUR_MANQUANTE'
+        WHEN temp_val IS NULL OR hum_val IS NULL OR en_val IS NULL         THEN 'NON_NUMERIQUE'
+        WHEN temp_val &lt; 0 OR temp_val &gt; 50 OR hum_val &lt; 0 OR hum_val &gt; 100 OR en_val &lt; 0 THEN 'HORS_PLAGE'
+        WHEN statut_final IS NULL OR statut_final &lt;&gt; N'Validé'             THEN 'STATUT_INVALIDE'
+        ELSE ''
+    END AS VARCHAR(40)) AS type_anomalie,
+    CAST(CASE
+        WHEN ref_clean IS NULL OR ref_clean NOT LIKE 'CTL-[0-9][0-9][0-9]' THEN N'C06 - Reference absente ou mal formee (CTL-NNN)'
+        WHEN rn_ref &gt; 1 AND empreinte = prem_empreinte                     THEN N'C07 - Doublon exact supprime'
+        WHEN rn_ref &gt; 1 AND empreinte &lt;&gt; prem_empreinte                    THEN N'C08 - Collision de reference (contenu different)'
+        WHEN date_clean IS NULL OR date_clean &lt; '20260101' OR date_clean &gt; '20260630' THEN N'C05 - Date illisible ou hors periode 2026 S1'
+        WHEN tmp_txt IS NULL OR hum_txt IS NULL OR en_txt IS NULL          THEN N'C10 - Mesure obligatoire manquante'
+        WHEN temp_val IS NULL OR hum_val IS NULL OR en_val IS NULL         THEN N'C11 - Mesure non numerique'
+        WHEN temp_val &lt; 0 OR temp_val &gt; 50 OR hum_val &lt; 0 OR hum_val &gt; 100 OR en_val &lt; 0 THEN N'C12 - Mesure hors plage physique'
+        WHEN statut_final IS NULL OR statut_final &lt;&gt; N'Validé'             THEN N'C13 - Statut hors domaine'
+        ELSE N''
+    END AS NVARCHAR(250)) AS motif_rejet
+FROM checked;</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Connections[OleDbConnection]"
+                  connectionManagerID="{14141B36-DE8B-4B6D-865E-D9F599D6567F}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[localhost.BI06_ODS]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[nom_source]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[nom_source]"
+                      length="100"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[nom_source]"
+                      name="nom_source"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[ref_controle]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[ref_controle]"
+                      length="15"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[ref_controle]"
+                      name="ref_controle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[code_salle]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[code_salle]"
+                      length="7"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[code_salle]"
+                      name="code_salle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[date_controle]"
+                      dataType="dbDate"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[date_controle]"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[date_controle]"
+                      name="date_controle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[technicien]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[technicien]"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[technicien]"
+                      name="technicien"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[temperature_ambiante_c]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[temperature_ambiante_c]"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[temperature_ambiante_c]"
+                      name="temperature_ambiante_c"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[humidite_pct]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[humidite_pct]"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[humidite_pct]"
+                      name="humidite_pct"
+                      precision="5"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[energie_froid_kwh]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[energie_froid_kwh]"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[energie_froid_kwh]"
+                      name="energie_froid_kwh"
+                      precision="8"
+                      scale="2"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[statut_controle]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[statut_controle]"
+                      length="20"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[statut_controle]"
+                      name="statut_controle"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[ref_controle_brut]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[ref_controle_brut]"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[ref_controle_brut]"
+                      name="ref_controle_brut"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[code_salle_brut]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[code_salle_brut]"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[code_salle_brut]"
+                      name="code_salle_brut"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[date_controle_brute]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[date_controle_brute]"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[date_controle_brute]"
+                      name="date_controle_brute"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[energie_froid_brute]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[energie_froid_brute]"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[energie_froid_brute]"
+                      name="energie_froid_brute"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[ligne_brute]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[ligne_brute]"
+                      length="500"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[ligne_brute]"
+                      name="ligne_brute"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[statut_ligne]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[statut_ligne]"
+                      length="15"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[statut_ligne]"
+                      name="statut_ligne"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[type_anomalie]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[type_anomalie]"
+                      length="40"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[type_anomalie]"
+                      name="type_anomalie"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[motif_rejet]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[motif_rejet]"
+                      length="250"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[motif_rejet]"
+                      name="motif_rejet"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[nom_source]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="nom_source" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[ref_controle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="ref_controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[code_salle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      name="code_salle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[date_controle]"
+                      dataType="dbDate"
+                      name="date_controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[technicien]"
+                      dataType="wstr"
+                      length="50"
+                      name="technicien" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[temperature_ambiante_c]"
+                      dataType="numeric"
+                      name="temperature_ambiante_c"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[humidite_pct]"
+                      dataType="numeric"
+                      name="humidite_pct"
+                      precision="5"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[energie_froid_kwh]"
+                      dataType="numeric"
+                      name="energie_froid_kwh"
+                      precision="8"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[statut_controle]"
+                      dataType="wstr"
+                      length="20"
+                      name="statut_controle" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[ref_controle_brut]"
+                      dataType="wstr"
+                      length="50"
+                      name="ref_controle_brut" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[code_salle_brut]"
+                      dataType="wstr"
+                      length="50"
+                      name="code_salle_brut" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[date_controle_brute]"
+                      dataType="wstr"
+                      length="50"
+                      name="date_controle_brute" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[energie_froid_brute]"
+                      dataType="wstr"
+                      length="50"
+                      name="energie_froid_brute" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[ligne_brute]"
+                      dataType="wstr"
+                      length="500"
+                      name="ligne_brute" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[statut_ligne]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      name="statut_ligne" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[type_anomalie]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      name="type_anomalie" />
+                    <externalMetadataColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].ExternalColumns[motif_rejet]"
+                      dataType="wstr"
+                      length="250"
+                      name="motif_rejet" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[nom_source]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[nom_source]"
+                      name="nom_source" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[ref_controle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[ref_controle]"
+                      name="ref_controle" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[code_salle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[code_salle]"
+                      name="code_salle" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[date_controle]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[date_controle]"
+                      name="date_controle" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[technicien]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[technicien]"
+                      name="technicien" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[temperature_ambiante_c]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[temperature_ambiante_c]"
+                      name="temperature_ambiante_c"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[humidite_pct]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[humidite_pct]"
+                      name="humidite_pct"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[energie_froid_kwh]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[energie_froid_kwh]"
+                      name="energie_froid_kwh"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[statut_controle]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[statut_controle]"
+                      name="statut_controle" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[ref_controle_brut]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[ref_controle_brut]"
+                      name="ref_controle_brut" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[code_salle_brut]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[code_salle_brut]"
+                      name="code_salle_brut" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[date_controle_brute]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[date_controle_brute]"
+                      name="date_controle_brute" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[energie_froid_brute]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[energie_froid_brute]"
+                      name="energie_froid_brute" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[ligne_brute]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[ligne_brute]"
+                      name="ligne_brute" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[statut_ligne]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[statut_ligne]"
+                      name="statut_ligne" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[type_anomalie]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[type_anomalie]"
+                      name="type_anomalie" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[motif_rejet]"
+                      dataType="wstr"
+                      length="250"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[motif_rejet]"
+                      name="motif_rejet" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT_Clean_CSV\UA_Quarantaine"
+              componentClassID="Microsoft.UnionAll"
+              contactInfo="Unir tout;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Combine des lignes de plusieurs flux de données sans effectuer de tri. Par exemple, rajoutez des lignes à un flux de données après correction des erreurs. Si le tri est important, nous recommandons l'utilisation de la transformation de fusion."
+              name="UA_Quarantaine"
+              version="1">
+              <inputs>
+                <input
+                  refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1]"
+                  name="Unir tout entrée 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[nom_source]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="nom_source"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[nom_source]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[nom_source]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[ref_controle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="ref_controle"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[ref_controle]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[ref_controle]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[code_salle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="7"
+                      cachedName="code_salle"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[code_salle]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[code_salle]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[date_controle]"
+                      cachedDataType="dbDate"
+                      cachedName="date_controle"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[date_controle]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[date_controle]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[technicien]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="technicien"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[technicien]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[technicien]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[temperature_ambiante_c]"
+                      cachedDataType="numeric"
+                      cachedName="temperature_ambiante_c"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[temperature_ambiante_c]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[temperature_ambiante_c]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[humidite_pct]"
+                      cachedDataType="numeric"
+                      cachedName="humidite_pct"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[humidite_pct]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[humidite_pct]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[energie_froid_kwh]"
+                      cachedDataType="numeric"
+                      cachedName="energie_froid_kwh"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[energie_froid_kwh]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[energie_froid_kwh]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[statut_controle]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="statut_controle"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[statut_controle]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[statut_controle]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[ref_controle_brut]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ref_controle_brut"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[ref_controle_brut]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[ref_controle_brut]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[code_salle_brut]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="code_salle_brut"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[code_salle_brut]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[code_salle_brut]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[date_controle_brute]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="date_controle_brute"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[date_controle_brute]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[date_controle_brute]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[energie_froid_brute]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="energie_froid_brute"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[energie_froid_brute]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[energie_froid_brute]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[ligne_brute]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="ligne_brute"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[ligne_brute]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[ligne_brute]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[statut_ligne]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="statut_ligne"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[statut_ligne]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[statut_ligne]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[type_anomalie]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="40"
+                      cachedName="type_anomalie"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[type_anomalie]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[type_anomalie]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1].Columns[motif_rejet]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="motif_rejet"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[motif_rejet]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[motif_rejet]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1]"
+                  hasSideEffects="true"
+                  name="Entrée Union All 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[nom_source]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="nom_source"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[nom_source]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[nom_source]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[ref_controle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="ref_controle"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[ref_controle]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[ref_controle]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[code_salle]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="7"
+                      cachedName="code_salle"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[code_salle]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[code_salle]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[date_controle]"
+                      cachedDataType="dbDate"
+                      cachedName="date_controle"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[date_controle]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[date_controle]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[technicien]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="technicien"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[technicien]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[technicien]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[temperature_ambiante_c]"
+                      cachedDataType="numeric"
+                      cachedName="temperature_ambiante_c"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[temperature_ambiante_c]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[temperature_ambiante_c]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[humidite_pct]"
+                      cachedDataType="numeric"
+                      cachedName="humidite_pct"
+                      cachedPrecision="5"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[humidite_pct]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[humidite_pct]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[energie_froid_kwh]"
+                      cachedDataType="numeric"
+                      cachedName="energie_froid_kwh"
+                      cachedPrecision="8"
+                      cachedScale="2"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[energie_froid_kwh]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[energie_froid_kwh]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[statut_controle]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="statut_controle"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[statut_controle]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[statut_controle]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[ref_controle_brut]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ref_controle_brut"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[ref_controle_brut]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[ref_controle_brut]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[code_salle_brut]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="code_salle_brut"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[code_salle_brut]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[code_salle_brut]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[date_controle_brute]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="date_controle_brute"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[date_controle_brute]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[date_controle_brute]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[energie_froid_brute]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="energie_froid_brute"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[energie_froid_brute]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[energie_froid_brute]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[ligne_brute]"
+                      cachedDataType="wstr"
+                      cachedLength="500"
+                      cachedName="ligne_brute"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[ligne_brute]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[ligne_brute]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[statut_ligne]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="15"
+                      cachedName="statut_ligne"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[statut_ligne]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[statut_ligne]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[type_anomalie]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="40"
+                      cachedName="type_anomalie"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[type_anomalie]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[type_anomalie]}</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1].Columns[motif_rejet]"
+                      cachedDataType="wstr"
+                      cachedLength="250"
+                      cachedName="motif_rejet"
+                      lineageId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB].Columns[motif_rejet]">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="ID de traçabilité de colonne de sortie"
+                          name="OutputColumnLineageID">#{Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[motif_rejet]}</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 2]"
+                  dangling="true"
+                  hasSideEffects="true"
+                  name="Entrée Union All 2">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1]"
+                  name="Unir tout sortie 1">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[nom_source]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[nom_source]"
+                      name="nom_source" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[ref_controle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[ref_controle]"
+                      name="ref_controle" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[code_salle]"
+                      codePage="1252"
+                      dataType="str"
+                      length="7"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[code_salle]"
+                      name="code_salle" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[date_controle]"
+                      dataType="dbDate"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[date_controle]"
+                      name="date_controle" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[technicien]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[technicien]"
+                      name="technicien" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[temperature_ambiante_c]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[temperature_ambiante_c]"
+                      name="temperature_ambiante_c"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[humidite_pct]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[humidite_pct]"
+                      name="humidite_pct"
+                      precision="5"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[energie_froid_kwh]"
+                      dataType="numeric"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[energie_froid_kwh]"
+                      name="energie_froid_kwh"
+                      precision="8"
+                      scale="2" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[statut_controle]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[statut_controle]"
+                      name="statut_controle" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[ref_controle_brut]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[ref_controle_brut]"
+                      name="ref_controle_brut" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[code_salle_brut]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[code_salle_brut]"
+                      name="code_salle_brut" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[date_controle_brute]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[date_controle_brute]"
+                      name="date_controle_brute" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[energie_froid_brute]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[energie_froid_brute]"
+                      name="energie_froid_brute" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[ligne_brute]"
+                      dataType="wstr"
+                      length="500"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[ligne_brute]"
+                      name="ligne_brute" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[statut_ligne]"
+                      codePage="1252"
+                      dataType="str"
+                      length="15"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[statut_ligne]"
+                      name="statut_ligne" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[type_anomalie]"
+                      codePage="1252"
+                      dataType="str"
+                      length="40"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[type_anomalie]"
+                      name="type_anomalie" />
+                    <outputColumn
+                      refId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[motif_rejet]"
+                      dataType="wstr"
+                      length="250"
+                      lineageId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1].Columns[motif_rejet]"
+                      name="motif_rejet" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT_Clean_CSV.Paths[A_Verifier_Salle]"
+              endId="Package\DFT_Clean_CSV\LKP_Salle.Inputs[Entrée de recherche]"
+              name="A_Verifier_Salle"
+              startId="Package\DFT_Clean_CSV\CS_Regles.Outputs[A_Verifier_Salle]" />
+            <path
+              refId="Package\DFT_Clean_CSV.Paths[Nombre de lignes sortie 1]"
+              endId="Package\DFT_Clean_CSV\CS_Regles.Inputs[Entrée de fractionnement conditionnel]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT_Clean_CSV\RC_Lues.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT_Clean_CSV.Paths[Nombre de lignes sortie 11]"
+              endId="Package\DFT_Clean_CSV\DST_ODS_Propre.Inputs[Entrée de destination OLE DB]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT_Clean_CSV\RC_Valides.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT_Clean_CSV.Paths[Nombre de lignes sortie 12]"
+              endId="Package\DFT_Clean_CSV\DST_Quarantaine.Inputs[Entrée de destination OLE DB]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\DFT_Clean_CSV\RC_Rejets.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\DFT_Clean_CSV.Paths[Rejets_CSV]"
+              endId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Entrée Union All 1]"
+              name="Rejets_CSV"
+              startId="Package\DFT_Clean_CSV\CS_Regles.Outputs[Rejets_CSV]" />
+            <path
+              refId="Package\DFT_Clean_CSV.Paths[Sortie de colonne dérivée]"
+              endId="Package\DFT_Clean_CSV\UA_Quarantaine.Inputs[Unir tout entrée 1]"
+              name="Sortie de colonne dérivée"
+              startId="Package\DFT_Clean_CSV\DC_Motif_C09.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\DFT_Clean_CSV.Paths[Sortie de recherche avec correspondance]"
+              endId="Package\DFT_Clean_CSV\RC_Valides.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\DFT_Clean_CSV\LKP_Salle.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\DFT_Clean_CSV.Paths[Sortie de recherche sans correspondance]"
+              endId="Package\DFT_Clean_CSV\DC_Motif_C09.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de recherche sans correspondance"
+              startId="Package\DFT_Clean_CSV\LKP_Salle.Outputs[Sortie de recherche sans correspondance]" />
+            <path
+              refId="Package\DFT_Clean_CSV.Paths[Sortie de source OLE DB]"
+              endId="Package\DFT_Clean_CSV\RC_Lues.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de source OLE DB"
+              startId="Package\DFT_Clean_CSV\SRC_CSV_Raw.Outputs[Sortie de source OLE DB]" />
+            <path
+              refId="Package\DFT_Clean_CSV.Paths[Unir tout sortie 1]"
+              endId="Package\DFT_Clean_CSV\RC_Rejets.Inputs[Nombre de lignes entrée 1]"
+              name="Unir tout sortie 1"
+              startId="Package\DFT_Clean_CSV\UA_Quarantaine.Outputs[Unir tout sortie 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Audit_OLTP"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{CFC4B0D5-B315-4B06-A477-4CC83DD535D4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Audit_OLTP"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{14141B36-DE8B-4B6D-865E-D9F599D6567F}"
+          SQLTask:SqlStatementSource="DECLARE @nb_releves INT = (SELECT COUNT(*) FROM dbo.stg_RELEVE);&#xA;DECLARE @o01 INT =&#xA;    (SELECT COUNT(*) FROM dbo.stg_RELEVE r WHERE NOT EXISTS (SELECT 1 FROM dbo.stg_SERVEUR s WHERE s.id_serveur = r.id_serveur))&#xA;  + (SELECT COUNT(*) FROM dbo.stg_SERVEUR s WHERE NOT EXISTS (SELECT 1 FROM dbo.stg_BAIE b WHERE b.id_baie = s.id_baie))&#xA;  + (SELECT COUNT(*) FROM dbo.stg_BAIE b WHERE NOT EXISTS (SELECT 1 FROM dbo.stg_SALLE sa WHERE sa.code_salle = b.code_salle))&#xA;  + (SELECT COUNT(*) FROM dbo.stg_SALLE sa WHERE NOT EXISTS (SELECT 1 FROM dbo.stg_SITE si WHERE si.id_site = sa.id_site));&#xA;DECLARE @o02 INT = (&#xA;    SELECT COUNT(*) FROM (&#xA;        SELECT ROW_NUMBER() OVER (PARTITION BY id_serveur, horodatage ORDER BY id_releve) AS rn&#xA;        FROM dbo.stg_RELEVE&#xA;    ) d WHERE d.rn &gt; 1&#xA;);&#xA;DECLARE @o03 INT = (&#xA;    SELECT COUNT(*) FROM dbo.stg_RELEVE&#xA;    WHERE charge_cpu_pct NOT BETWEEN 0 AND 100 OR temperature_c NOT BETWEEN 10 AND 110 OR consommation_w &lt; 0&#xA;);&#xA;DECLARE @o04 INT = (&#xA;    SELECT COUNT(*) FROM dbo.stg_RELEVE r&#xA;    JOIN dbo.stg_SERVEUR s ON s.id_serveur = r.id_serveur&#xA;    WHERE r.horodatage &lt; CAST(s.date_installation AS DATETIME2(0))&#xA;       OR (s.date_hors_service IS NOT NULL AND r.horodatage &gt;= CAST(s.date_hors_service AS DATETIME2(0)))&#xA;);&#xA;DECLARE @o05 INT = (SELECT COUNT(*) FROM dbo.stg_SALLE WHERE code_salle NOT LIKE 'SAL-[0-9][0-9][0-9]');&#xA;&#xA;INSERT INTO dbo.etl_log (nom_package, nom_tache, date_debut, date_fin, nb_lues, nb_inserees, nb_corrigees, nb_rejetees, statut, message)&#xA;VALUES (&#xA;    '02_Clean_ODS.dtsx', 'SQL_Audit_OLTP', SYSDATETIME(), SYSDATETIME(),&#xA;    @nb_releves, @nb_releves - (@o01 + @o02 + @o03 + @o04), 0, @o01 + @o02 + @o03 + @o04 + @o05,&#xA;    CASE WHEN @o01 + @o02 + @o03 + @o04 + @o05 = 0 THEN 'OK' ELSE 'AVERT' END,&#xA;    CONCAT(N'O01=', @o01, N', O02=', @o02, N', O03=', @o03, N', O04=', @o04, N', O05=', @o05)&#xA;);&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Init_Clean"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{5F17F247-6C5C-433C-8201-5648CE8FED60}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Init_Clean"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{14141B36-DE8B-4B6D-865E-D9F599D6567F}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.ods_controles_refroidissement;&#xA;DELETE FROM dbo.etl_quarantaine_controles&#xA;WHERE nom_source = 'controles_refroidissement_externes.csv';&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL_Log_CSV"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{3F478486-5492-424A-B915-0016E46108C4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL_Log_CSV"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{14141B36-DE8B-4B6D-865E-D9F599D6567F}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.etl_log (&#xA;    nom_package, nom_tache, date_debut, date_fin,&#xA;    nb_lues, nb_inserees, nb_corrigees, nb_rejetees, statut, message&#xA;)&#xA;VALUES (&#xA;    '02_Clean_ODS.dtsx',&#xA;    'DFT_Clean_CSV',&#xA;    SYSDATETIME(),&#xA;    SYSDATETIME(),&#xA;    ?,&#xA;    ?,&#xA;    (SELECT COUNT(*)&#xA;     FROM dbo.stg_controles_refroidissement_raw r&#xA;     WHERE (r.Code_Salle IS NOT NULL AND r.Code_Salle COLLATE Latin1_General_BIN &lt;&gt; UPPER(LTRIM(RTRIM(REPLACE(r.Code_Salle, NCHAR(160), N' ')))))&#xA;        OR (r.Statut_Controle IS NOT NULL AND LTRIM(RTRIM(r.Statut_Controle)) COLLATE Latin1_General_CI_AI = N'valide' AND r.Statut_Controle COLLATE Latin1_General_BIN &lt;&gt; N'Validé')&#xA;        OR (LTRIM(RTRIM(r.Date_Controle)) LIKE '[0-9][0-9]/[0-9][0-9]/[0-9][0-9][0-9][0-9]')&#xA;        OR (LTRIM(RTRIM(r.Date_Controle)) LIKE '[0-9][0-9]-[0-9][0-9]-[0-9][0-9][0-9][0-9]')),&#xA;    ?,&#xA;    'EN_COURS',&#xA;    N'Nettoyage CSV (C01-C13) avec Lookup stg_SALLE.'&#xA;);&#xA;UPDATE dbo.etl_log&#xA;SET statut = CASE WHEN nb_lues = nb_inserees + nb_rejetees THEN 'OK' ELSE 'AVERT' END&#xA;WHERE id_log = SCOPE_IDENTITY();&#xA;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::NbLues"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::NbInserees"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::NbRejetees"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{E4742047-B29A-4B78-8DD5-F6A69F57D11E}"
+      DTS:From="Package\SQL_Init_Clean"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\DFT_Clean_CSV" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{8304E806-BC4E-477B-88F9-DC5B6B4A486B}"
+      DTS:From="Package\DFT_Clean_CSV"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\SQL_Log_CSV" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{3EF7A6F2-4A7F-4AC3-826D-3525A4831798}"
+      DTS:From="Package\SQL_Log_CSV"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\SQL_Audit_OLTP" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\DFT_Clean_CSV"
+          TopLeft="54.9999975413085,118.949994328022" />
+        <NodeLayout
+          Size="158.666666666667,42.6666666666667"
+          Id="Package\SQL_Audit_OLTP"
+          TopLeft="26.2499988265336,296.399985866547" />
+        <NodeLayout
+          Size="152,42.6666666666667"
+          Id="Package\SQL_Init_Clean"
+          TopLeft="71.8749967869372,31.1999985122681" />
+        <NodeLayout
+          Size="145.333333333334,42.6666666666667"
+          Id="Package\SQL_Log_CSV"
+          TopLeft="28.7499987147749,219.699989523888" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="147.874996786937,73.8666651789348">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-15.5416659122954,45.0833291490874"
+              Start="0,0"
+              End="-15.5416659122954,37.5833291490874">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.5416645745437" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.5416645745437"
+                    Point2="0,22.5416645745437"
+                    Point3="-4,22.5416645745437" />
+                  <mssgle:LineSegment
+                    End="-11.5416659122954,22.5416645745437" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-11.5416659122954,22.5416645745437"
+                    Point2="-15.5416659122954,22.5416645745437"
+                    Point3="-15.5416659122954,26.5416645745437" />
+                  <mssgle:LineSegment
+                    End="-15.5416659122954,37.5833291490874" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="132.333330874642,161.616660994689">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-30.9166654932003,58.0833285291992"
+              Start="0,0"
+              End="-30.9166654932003,50.5833285291992">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.0416642645996" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,25.0416642645996"
+                    Point2="0,29.0416642645996"
+                    Point3="-4,29.0416642645996" />
+                  <mssgle:LineSegment
+                    End="-26.9166654932003,29.0416642645996" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-26.9166654932003,29.0416642645996"
+                    Point2="-30.9166654932003,29.0416642645996"
+                    Point3="-30.9166654932003,33.0416642645996" />
+                  <mssgle:LineSegment
+                    End="-30.9166654932003,50.5833285291992" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="103.499998770654,262.366656190555">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.0333296759925"
+              Start="0,0"
+              End="0,26.5333296759925">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26.5333296759925" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\DFT_Clean_CSV">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="149.333333333334,42.6666666666667"
+          Id="Package\DFT_Clean_CSV\SRC_CSV_Raw"
+          TopLeft="34.9999984353781,23.3999988842011" />
+        <NodeLayout
+          Size="129.333333333334,42.6666666666667"
+          Id="Package\DFT_Clean_CSV\CS_Regles"
+          TopLeft="56.8749974574894,187.199991073609" />
+        <NodeLayout
+          Size="120,42.6666666666667"
+          Id="Package\DFT_Clean_CSV\RC_Lues"
+          TopLeft="29.9999986588956,115.049994513989" />
+        <NodeLayout
+          Size="125.333333333334,42.6666666666667"
+          Id="Package\DFT_Clean_CSV\LKP_Salle"
+          TopLeft="81.2499963678421,333.049984182518" />
+        <EdgeLayout
+          Id="Package\DFT_Clean_CSV.Paths[Sortie de source OLE DB]"
+          TopLeft="109.666665102045,66.0666655508678">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-19.6666664431492,48.983328963121"
+              Start="0,0"
+              End="-19.6666664431492,41.483328963121">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.4916644815605" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.4916644815605"
+                    Point2="0,24.4916644815605"
+                    Point3="-4,24.4916644815605" />
+                  <mssgle:LineSegment
+                    End="-15.6666664431492,24.4916644815605" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-15.6666664431492,24.4916644815605"
+                    Point2="-19.6666664431492,24.4916644815605"
+                    Point3="-19.6666664431492,28.4916644815605" />
+                  <mssgle:LineSegment
+                    End="-19.6666664431492,41.483328963121" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Clean_CSV.Paths[Nombre de lignes sortie 1]"
+          TopLeft="89.9999986588956,157.716661180656">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="31.5416654652605,29.4833298929535"
+              Start="0,0"
+              End="31.5416654652605,21.9833298929535">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.7416649464767" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.7416649464767"
+                    Point2="0,14.7416649464767"
+                    Point3="4,14.7416649464767" />
+                  <mssgle:LineSegment
+                    End="27.5416654652605,14.7416649464767" />
+                  <mssgle:CubicBezierSegment
+                    Point1="27.5416654652605,14.7416649464767"
+                    Point2="31.5416654652605,14.7416649464767"
+                    Point3="31.5416654652605,18.7416649464767" />
+                  <mssgle:LineSegment
+                    End="31.5416654652605,21.9833298929535" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Clean_CSV.Paths[A_Verifier_Salle]"
+          TopLeft="101.319441901934,229.866657740276">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="23.0416655770193,103.183326442242"
+              Start="0,0"
+              End="23.0416655770193,95.6833264422419">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,47.5669769023911" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,47.5669769023911"
+                    Point2="0,51.5669769023911"
+                    Point3="4,51.5669769023911" />
+                  <mssgle:LineSegment
+                    End="19.0416655770193,51.5669769023911" />
+                  <mssgle:CubicBezierSegment
+                    Point1="19.0416655770193,51.5669769023911"
+                    Point2="23.0416655770193,51.5669769023911"
+                    Point3="23.0416655770193,55.5669769023911" />
+                  <mssgle:LineSegment
+                    End="23.0416655770193,95.6833264422419" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-23.8885812739903,56.5669769023911,70.818828125,11.111328125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="132,42.6666666666667"
+          Id="Package\DFT_Clean_CSV\RC_Valides"
+          TopLeft="85.1562461932192,414.104146920642" />
+        <NodeLayout
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\DFT_Clean_CSV\DST_ODS_Propre"
+          TopLeft="65.3645804113089,481.270810384553" />
+        <EdgeLayout
+          Id="Package\DFT_Clean_CSV.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="147.536454613864,375.716650849184">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,38.3874960714576"
+              Start="0,0"
+              End="0,30.8874960714576">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.8874960714576" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-91.67701171875,9.63906053572882,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Clean_CSV.Paths[Nombre de lignes sortie 11]"
+          TopLeft="148.927079968931,456.770813587309">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,24.4999967972439"
+              Start="0,0"
+              End="0,16.9999967972439">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.9999967972439" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="146.666666666667,42.6666666666667"
+          Id="Package\DFT_Clean_CSV\DC_Motif_C09"
+          TopLeft="283.854153977397,133.333331267039" />
+        <EdgeLayout
+          Id="Package\DFT_Clean_CSV.Paths[Sortie de recherche sans correspondance]"
+          TopLeft="163.472218590064,333.049984182518">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="170.604157609555,-157.049986248812"
+              Start="0,0"
+              End="170.604157609555,-149.549986248812">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,-74.7020173433601" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,-74.7020173433601"
+                    Point2="0,-78.7020173433601"
+                    Point3="4,-78.7020173433601" />
+                  <mssgle:LineSegment
+                    End="166.604157609555,-78.7020173433601" />
+                  <mssgle:CubicBezierSegment
+                    Point1="166.604157609555,-78.7020173433601"
+                    Point2="170.604157609555,-78.7020173433601"
+                    Point3="170.604157609555,-82.7020173433601" />
+                  <mssgle:LineSegment
+                    End="170.604157609555,-149.549986248812" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-6.19993291397252,-73.7020173433601,183.0040234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="156,42.6666666666667"
+          Id="Package\DFT_Clean_CSV\UA_Quarantaine"
+          TopLeft="310.416652789961,340.874991295735" />
+        <EdgeLayout
+          Id="Package\DFT_Clean_CSV.Paths[Sortie de colonne dérivée]"
+          TopLeft="380.298598421841,175.999997933706">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="32.7847210347859,164.874993362029"
+              Start="0,0"
+              End="32.7847210347859,157.374993362029">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,78.5030198417695" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,78.5030198417695"
+                    Point2="0,82.5030198417695"
+                    Point3="4,82.5030198417695" />
+                  <mssgle:LineSegment
+                    End="28.7847210347859,82.5030198417695" />
+                  <mssgle:CubicBezierSegment
+                    Point1="28.7847210347859,82.5030198417695"
+                    Point2="32.7847210347859,82.5030198417695"
+                    Point3="32.7847210347859,86.5030198417695" />
+                  <mssgle:LineSegment
+                    End="32.7847210347859,157.374993362029" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\DFT_Clean_CSV.Paths[Rejets_CSV]"
+          TopLeft="141.763886346378,229.866657740276">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="221.986099776916,111.008333555459"
+              Start="0,0"
+              End="221.986099776916,103.508333555459">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.6468510110915" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,51.6468510110915"
+                    Point2="0,55.6468510110915"
+                    Point3="4,55.6468510110915" />
+                  <mssgle:LineSegment
+                    End="217.986099776916,55.6468510110915" />
+                  <mssgle:CubicBezierSegment
+                    Point1="217.986099776916,55.6468510110915"
+                    Point2="221.986099776916,55.6468510110915"
+                    Point3="221.986099776916,59.6468510110915" />
+                  <mssgle:LineSegment
+                    End="221.986099776916,103.508333555459" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="85.1637725447078,60.6468510110915,51.6585546875,11.4677734375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="128,42.6666666666667"
+          Id="Package\DFT_Clean_CSV\RC_Rejets"
+          TopLeft="320.833318990966,415.611092617777" />
+        <EdgeLayout
+          Id="Package\DFT_Clean_CSV.Paths[Unir tout sortie 1]"
+          TopLeft="386.624985890463,383.541657962402">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.0694346553754"
+              Start="0,0"
+              End="0,24.5694346553754">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,24.5694346553754" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="162.666666666667,42.6666666666667"
+          Id="Package\DFT_Clean_CSV\DST_Quarantaine"
+          TopLeft="317.708319130665,504.444421715207" />
+        <EdgeLayout
+          Id="Package\DFT_Clean_CSV.Paths[Nombre de lignes sortie 12]"
+          TopLeft="384.833318990966,458.277759284444">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="14.2083334730316,46.1666624307634"
+              Start="0,0"
+              End="14.2083334730316,38.6666624307634">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.0833312153817" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.0833312153817"
+                    Point2="0,23.0833312153817"
+                    Point3="4,23.0833312153817" />
+                  <mssgle:LineSegment
+                    End="10.2083334730316,23.0833312153817" />
+                  <mssgle:CubicBezierSegment
+                    Point1="10.2083334730316,23.0833312153817"
+                    Point2="14.2083334730316,23.0833312153817"
+                    Point3="14.2083334730316,27.0833312153817" />
+                  <mssgle:LineSegment
+                    End="14.2083334730316,38.6666624307634" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Clean_CSV\SRC_CSV_Raw">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Clean_CSV\LKP_Salle">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:boolean">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[dbo].[stg_SALLE]</Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:int">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Clean_CSV\DST_ODS_Propre">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\DFT_Clean_CSV\DST_Quarantaine">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

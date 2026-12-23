@@ -1,0 +1,42 @@
+# Visual Studio / SSIS / SSAS
+.vs/
+bin/
+obj/
+*.suo
+*.user
+*.dtproj.user
+*.dwproj.user
+*.sln.docstates
+*.slnx.docstates
+*.cache
+*.deploymentoptions
+*.deploymenttargets
+*.dtproj.vspscc
+*.vssscc
+*.log
+*.orig
+
+# Bases de données SQL Server et sauvegardes volumineuses
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.trn
+# Décommenter si tu crées une archive locale de tes sauvegardes .bak :
+# *.zip
+
+# Fichiers temporaires Power BI, Office et système
+*.pbix.tmp
+~$*.pbix
+~$*.docx
+~$*.xlsx
+~$*.pptx
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Paramètres / secrets locaux
+*.env
+*.local
+
+*.tmp
