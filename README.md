@@ -60,8 +60,6 @@ Projet_BI/
 └── README.md
 ```
 
-*(Si tu ajoutes des captures PNG dans un dossier `docs/screenshots/`, tu peux décommenter le bloc prévu ci-dessous.)*
-
 ---
 
 ## Volumétrie et qualité des données (ETL)
